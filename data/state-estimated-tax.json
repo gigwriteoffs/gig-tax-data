@@ -1,0 +1,792 @@
+{
+  "description": "State-level rules that decide what a US gig worker owes beyond the federal return: individual income tax rates, what the state subtracts before applying them, which federal deductions the state refuses to copy, and the estimated-payment form, threshold and installment split for each state.",
+  "tax_year": 2026,
+  "last_verified": "2026-12-18",
+  "important": "Two things drive the real difference between states. First, the base: a state that starts from federal adjusted gross income inherits the self-employment-tax deduction and the standard deduction, while a state that starts from Schedule C net profit does not. Second, conformity: most states do not copy the 20% qualified business income deduction. The top headline rate is almost never the rate a working driver pays.",
+  "coverage": "Eight states verified so far against the state agencies cited in each entry. Not a complete list of US states.",
+  "methodology": "Each entry was read from the state revenue agency primary sources linked in its sources array, not from secondary reporting. The same worked example is published for every state at https://gigwriteoffs.com/states/ so the numbers can be compared.",
+  "worked_example": {
+    "note": "Single filer, no other income, published on every state page for comparability.",
+    "gross_earnings_usd": 45000,
+    "miles_jan_jun": 12000,
+    "miles_jul_dec": 12000,
+    "other_business_expenses_usd": 1500,
+    "mileage_rate_jan_jun_usd": 0.725,
+    "mileage_rate_jul_dec_usd": 0.76,
+    "net_profit_usd": 25680
+  },
+  "states": [
+    {
+      "code": "CA",
+      "name": "California",
+      "slug": "california",
+      "income_tax": "graduated",
+      "guide_url": "https://gigwriteoffs.com/states/california/",
+      "agency": "Franchise Tax Board (FTB)",
+      "rate_min_pct": 1,
+      "rate_max_pct": 12.3,
+      "brackets_single": [
+        {
+          "over_usd": 0,
+          "rate_pct": 1
+        },
+        {
+          "over_usd": 11456,
+          "rate_pct": 2
+        },
+        {
+          "over_usd": 27157,
+          "rate_pct": 4
+        },
+        {
+          "over_usd": 42861,
+          "rate_pct": 6
+        },
+        {
+          "over_usd": 59498,
+          "rate_pct": 8
+        },
+        {
+          "over_usd": 75197,
+          "rate_pct": 9.3
+        },
+        {
+          "over_usd": 384109,
+          "rate_pct": 10.3
+        },
+        {
+          "over_usd": 460927,
+          "rate_pct": 11.3
+        },
+        {
+          "over_usd": 768213,
+          "rate_pct": 12.3
+        }
+      ],
+      "brackets_joint": [
+        {
+          "over_usd": 0,
+          "rate_pct": 1
+        },
+        {
+          "over_usd": 22912,
+          "rate_pct": 2
+        },
+        {
+          "over_usd": 54314,
+          "rate_pct": 4
+        },
+        {
+          "over_usd": 85722,
+          "rate_pct": 6
+        },
+        {
+          "over_usd": 118996,
+          "rate_pct": 8
+        },
+        {
+          "over_usd": 150394,
+          "rate_pct": 9.3
+        },
+        {
+          "over_usd": 768218,
+          "rate_pct": 10.3
+        },
+        {
+          "over_usd": 921854,
+          "rate_pct": 11.3
+        },
+        {
+          "over_usd": 1536426,
+          "rate_pct": 12.3
+        }
+      ],
+      "subtraction": {
+        "type": "standard_deduction",
+        "single_usd": 5900,
+        "joint_usd": 11800
+      },
+      "personal_exemption_credit": {
+        "single_usd": 158,
+        "joint_usd": 316
+      },
+      "starts_from": "federal_agi",
+      "conforms_federal_qbi_199a": false,
+      "estimated_tax_form": "540-ES",
+      "estimated_payment_threshold": "$500 ($250 if married filing separately)",
+      "installment_split_pct": [
+        30,
+        40,
+        0,
+        30
+      ],
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "FTB — Estimated tax payments",
+          "url": "https://www.ftb.ca.gov/pay/estimated-tax-payments.html"
+        },
+        {
+          "title": "FTB — 2026 Instructions for Form 540-ES",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html"
+        },
+        {
+          "title": "FTB — 2026 California Tax Rate Schedules (PDF)",
+          "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
+        },
+        {
+          "title": "FTB Tax News, October 2026 — 2026 indexing",
+          "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html"
+        },
+        {
+          "title": "FTB — Summary of Federal Income Tax Changes (IRC §199A conformity)",
+          "url": "https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html"
+        }
+      ]
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "slug": "texas",
+      "income_tax": "none",
+      "guide_url": "https://gigwriteoffs.com/states/texas/",
+      "agency": "Texas Comptroller of Public Accounts",
+      "rate_min_pct": 0,
+      "rate_max_pct": 0,
+      "note": "No state individual income tax. Federal self-employment tax and federal income tax still apply.",
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Texas Constitution, Art. VIII, Sec. 24-a — Individual income tax prohibited",
+          "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.8/CN.8.24-a.htm"
+        },
+        {
+          "title": "Texas Comptroller — Franchise Tax Overview (98-806)",
+          "url": "https://comptroller.texas.gov/taxes/publications/98-806.php"
+        },
+        {
+          "title": "Texas Comptroller — Franchise tax rates and thresholds",
+          "url": "https://comptroller.texas.gov/taxes/franchise/"
+        },
+        {
+          "title": "IRS — Estimated taxes",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+        }
+      ]
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "slug": "florida",
+      "income_tax": "none",
+      "guide_url": "https://gigwriteoffs.com/states/florida/",
+      "agency": "Florida Department of Revenue",
+      "rate_min_pct": 0,
+      "rate_max_pct": 0,
+      "note": "No state individual income tax. Federal self-employment tax and federal income tax still apply.",
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Florida Constitution, Art. VII, Sec. 5(a)",
+          "url": "https://www.flsenate.gov/Laws/Constitution"
+        },
+        {
+          "title": "Fla. Stat. §627.748 — Transportation network companies (local preemption)",
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/627.748"
+        },
+        {
+          "title": "Florida Dept. of Revenue — Corporate income tax",
+          "url": "https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx"
+        },
+        {
+          "title": "IRS — Estimated taxes",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+        }
+      ]
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "slug": "new-york",
+      "income_tax": "graduated",
+      "guide_url": "https://gigwriteoffs.com/states/new-york/",
+      "agency": "NYS Department of Taxation and Finance",
+      "rate_min_pct": 3.9,
+      "rate_max_pct": 10.9,
+      "brackets_single": [
+        {
+          "over_usd": 0,
+          "rate_pct": 3.9
+        },
+        {
+          "over_usd": 8500,
+          "rate_pct": 4.4
+        },
+        {
+          "over_usd": 11700,
+          "rate_pct": 5.15
+        },
+        {
+          "over_usd": 13900,
+          "rate_pct": 5.4
+        },
+        {
+          "over_usd": 80650,
+          "rate_pct": 5.9
+        },
+        {
+          "over_usd": 215400,
+          "rate_pct": 6.85
+        },
+        {
+          "over_usd": 1077550,
+          "rate_pct": 9.65
+        },
+        {
+          "over_usd": 5000000,
+          "rate_pct": 10.3
+        },
+        {
+          "over_usd": 25000000,
+          "rate_pct": 10.9
+        }
+      ],
+      "brackets_joint": [
+        {
+          "over_usd": 0,
+          "rate_pct": 3.9
+        },
+        {
+          "over_usd": 17150,
+          "rate_pct": 4.4
+        },
+        {
+          "over_usd": 23600,
+          "rate_pct": 5.15
+        },
+        {
+          "over_usd": 27900,
+          "rate_pct": 5.4
+        },
+        {
+          "over_usd": 161550,
+          "rate_pct": 5.9
+        },
+        {
+          "over_usd": 323200,
+          "rate_pct": 6.85
+        },
+        {
+          "over_usd": 2155350,
+          "rate_pct": 9.65
+        },
+        {
+          "over_usd": 5000000,
+          "rate_pct": 10.3
+        },
+        {
+          "over_usd": 25000000,
+          "rate_pct": 10.9
+        }
+      ],
+      "subtraction": {
+        "type": "standard_deduction",
+        "single_usd": 8000,
+        "joint_usd": 16050
+      },
+      "starts_from": "federal_agi",
+      "conforms_federal_qbi_199a": false,
+      "estimated_tax_form": "IT-2105",
+      "estimated_payment_threshold": "$300 of New York State tax (plus $300 each for NYC and Yonkers)",
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "NYS Tax Dept. — 2026 tax rates and tables",
+          "url": "https://www.tax.ny.gov/pit/file/tax-tables/2026.htm"
+        },
+        {
+          "title": "NYS Tax Dept. — Form IT-201-I (2026): rate schedules, standard deduction, household credit",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm"
+        },
+        {
+          "title": "NYS Tax Dept. — New York City, Yonkers, and MCTMT (threshold $50,000 → $150,000)",
+          "url": "https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm"
+        },
+        {
+          "title": "NYS Tax Dept. — MCTMT: net earnings from self-employment and zones",
+          "url": "https://www.tax.ny.gov/bus/mctmt/selfemp.htm"
+        },
+        {
+          "title": "NYS Tax Dept. — Who must make estimated tax payments?",
+          "url": "https://www.tax.ny.gov/pit/estimated_tax/who_must_make.htm"
+        },
+        {
+          "title": "NYS Tax Dept. — Estimated tax payment due dates",
+          "url": "https://www.tax.ny.gov/pit/estimated_tax/estimated_tax_payment_due_dates.htm"
+        }
+      ]
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "slug": "illinois",
+      "income_tax": "flat",
+      "guide_url": "https://gigwriteoffs.com/states/illinois/",
+      "agency": "Illinois Department of Revenue (IDOR)",
+      "rate_min_pct": 4.95,
+      "rate_max_pct": 4.95,
+      "brackets_single": [
+        {
+          "over_usd": 0,
+          "rate_pct": 4.95
+        }
+      ],
+      "brackets_joint": [
+        {
+          "over_usd": 0,
+          "rate_pct": 4.95
+        }
+      ],
+      "subtraction": {
+        "type": "personal_exemption",
+        "single_usd": 2925,
+        "joint_usd": 5850
+      },
+      "starts_from": "federal_agi",
+      "conforms_federal_qbi_199a": false,
+      "estimated_tax_form": "IL-1040-ES",
+      "estimated_payment_threshold": "more than $1,000 of Illinois tax after withholding and credits",
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "IDOR — 2026 Form IL-1040-ES instructions (PDF)",
+          "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-es.pdf"
+        },
+        {
+          "title": "IDOR — What is the Illinois personal exemption allowance? ($2,925 for 2026)",
+          "url": "https://tax.illinois.gov/questionsandanswers/answer.851.html"
+        },
+        {
+          "title": "IDOR — Informational Bulletin FY 2026-15, What's New for Illinois Income Taxes",
+          "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-15.html"
+        },
+        {
+          "title": "IDOR — Pub-105, Estimated Payments Requirements for Individuals and Businesses",
+          "url": "https://tax.illinois.gov/research/publications/pubs/illinois-estimated-payments-requirements-for-individuals-and-businesses.html"
+        },
+        {
+          "title": "IDOR — Electronic W-2 and 1099 transmittal: 1099-K filing mandate",
+          "url": "https://tax.illinois.gov/programs/electronicservices/1099w2.html"
+        },
+        {
+          "title": "35 ILCS 5/703A — Information for reportable payment transactions",
+          "url": "https://www.ilga.gov/legislation/ilcs/documents/003500050K703A.htm"
+        },
+        {
+          "title": "Illinois Constitution, Art. IX, Sec. 3 and Art. VII, Sec. 6",
+          "url": "https://www.ilga.gov/documents/legislation/ilcon/ilconstitution.htm"
+        }
+      ]
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "slug": "georgia",
+      "income_tax": "flat",
+      "guide_url": "https://gigwriteoffs.com/states/georgia/",
+      "agency": "Georgia Department of Revenue (DOR)",
+      "rate_min_pct": 4.99,
+      "rate_max_pct": 4.99,
+      "brackets_single": [
+        {
+          "over_usd": 0,
+          "rate_pct": 4.99
+        }
+      ],
+      "brackets_joint": [
+        {
+          "over_usd": 0,
+          "rate_pct": 4.99
+        }
+      ],
+      "subtraction": {
+        "type": "standard_deduction",
+        "single_usd": 15000,
+        "joint_usd": 30000
+      },
+      "starts_from": "federal_agi",
+      "conforms_federal_qbi_199a": false,
+      "estimated_tax_form": "500-ES",
+      "estimated_payment_threshold": "gross income above exemptions + deductions + $1,000 not subject to withholding",
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Georgia DOR — Important Tax Updates: 2026 income tax changes",
+          "url": "https://dor.georgia.gov/taxes/important-tax-updates"
+        },
+        {
+          "title": "Georgia DOR — 2026 Employer's Tax Guide (rate, standard deduction, tips/overtime reporting)",
+          "url": "https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download"
+        },
+        {
+          "title": "HB 463 (2026) — Georgia Economic Growth and Tax Relief Act of 2026, as passed",
+          "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download"
+        },
+        {
+          "title": "O.C.G.A. §48-7-27 — Computation of taxable net income (cash tips, para. (a)(17))",
+          "url": "https://law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27/"
+        },
+        {
+          "title": "O.C.G.A. §48-7-114 — Estimated income tax due from individuals",
+          "url": "https://law.justia.com/codes/georgia/title-48/chapter-7/article-5/section-48-7-114/"
+        },
+        {
+          "title": "Georgia DOR — Form 500-ES instructions (PDF)",
+          "url": "https://dor.georgia.gov/document/document/2026-500-es-estimated-tax-individuals-and-fiduciaries/download"
+        },
+        {
+          "title": "IRS — Occupations that customarily and regularly received tips (TTOC list)",
+          "url": "https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-dec-31-2024"
+        }
+      ]
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "slug": "new-jersey",
+      "income_tax": "graduated",
+      "guide_url": "https://gigwriteoffs.com/states/new-jersey/",
+      "agency": "New Jersey Division of Taxation",
+      "rate_min_pct": 1.4,
+      "rate_max_pct": 10.75,
+      "brackets_single": [
+        {
+          "over_usd": 0,
+          "rate_pct": 1.4
+        },
+        {
+          "over_usd": 20000,
+          "rate_pct": 1.75
+        },
+        {
+          "over_usd": 35000,
+          "rate_pct": 3.5
+        },
+        {
+          "over_usd": 40000,
+          "rate_pct": 5.525
+        },
+        {
+          "over_usd": 75000,
+          "rate_pct": 6.37
+        },
+        {
+          "over_usd": 500000,
+          "rate_pct": 8.97
+        },
+        {
+          "over_usd": 1000000,
+          "rate_pct": 10.75
+        }
+      ],
+      "brackets_joint": [
+        {
+          "over_usd": 0,
+          "rate_pct": 1.4
+        },
+        {
+          "over_usd": 20000,
+          "rate_pct": 1.75
+        },
+        {
+          "over_usd": 50000,
+          "rate_pct": 2.45
+        },
+        {
+          "over_usd": 70000,
+          "rate_pct": 3.5
+        },
+        {
+          "over_usd": 80000,
+          "rate_pct": 5.525
+        },
+        {
+          "over_usd": 150000,
+          "rate_pct": 6.37
+        },
+        {
+          "over_usd": 500000,
+          "rate_pct": 8.97
+        },
+        {
+          "over_usd": 1000000,
+          "rate_pct": 10.75
+        }
+      ],
+      "subtraction": {
+        "type": "personal_exemption",
+        "single_usd": 1000,
+        "joint_usd": 2000
+      },
+      "starts_from": "schedule_c_net_profit",
+      "conforms_federal_qbi_199a": false,
+      "estimated_tax_form": "NJ-1040-ES",
+      "estimated_payment_threshold": "more than $400 of New Jersey tax expected after withholdings and credits",
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "NJ Division of Taxation — Estimated payments, interest on underpayment",
+          "url": "https://www.nj.gov/treasury/taxation/njit20.shtml"
+        },
+        {
+          "title": "NJ Division of Taxation — 2026 Form NJ-1040 instructions (rate schedules p. 63, exemptions, loss rules, GIT-DEP)",
+          "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf"
+        },
+        {
+          "title": "NJ Division of Taxation — Form NJ-1040-ES instructions ($400 threshold, four equal installments)",
+          "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf"
+        },
+        {
+          "title": "NJ Division of Taxation — GIT-8, Estimating Income Taxes",
+          "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git8.pdf"
+        },
+        {
+          "title": "NJ Division of Taxation — Estimated tax for taxpayers earning over $150,000",
+          "url": "https://www.nj.gov/treasury/taxation/esti.shtml"
+        },
+        {
+          "title": "IRS — Estimated taxes",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+        }
+      ]
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "slug": "pennsylvania",
+      "income_tax": "flat",
+      "guide_url": "https://gigwriteoffs.com/states/pennsylvania/",
+      "agency": "Pennsylvania Department of Revenue",
+      "rate_min_pct": 3.07,
+      "rate_max_pct": 3.07,
+      "brackets_single": [
+        {
+          "over_usd": 0,
+          "rate_pct": 3.07
+        }
+      ],
+      "brackets_joint": [
+        {
+          "over_usd": 0,
+          "rate_pct": 3.07
+        }
+      ],
+      "subtraction": {
+        "type": "none",
+        "single_usd": 0,
+        "joint_usd": 0
+      },
+      "starts_from": "schedule_c_net_profit",
+      "conforms_federal_qbi_199a": false,
+      "estimated_tax_form": "PA-40ES (I)",
+      "estimated_payment_threshold": "more than $9,500 of PA income not subject to withholding (about $292 of tax)",
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PA Department of Revenue — Personal Income Tax (3.07%, eight classes of income, no standard deduction)",
+          "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html"
+        },
+        {
+          "title": "PA PIT Guide — Income subject to withholding; estimated payments ($9,500 / $292 threshold, annualized method)",
+          "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/income-subject-withholding-estimated-payments-penalties-interest-other-additions.html"
+        },
+        {
+          "title": "PA PIT Guide — Net income (loss) from the operation of a business (bonus depreciation not allowed; IRC §179)",
+          "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/net-income-loss-from-the-operation-of-a-business,-profession-or-farm.html"
+        },
+        {
+          "title": "PA DCED — Act 32 local income tax, Local Services Tax FAQs (net profits, $12,000 LST exemption)",
+          "url": "https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/"
+        },
+        {
+          "title": "City of Philadelphia — Net Profits Tax (rates, two estimated payments, loss-year filing)",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/net-profits-tax/"
+        },
+        {
+          "title": "City of Philadelphia — Business Income & Receipts Tax (1.410 mills, 5.71%, $100,000 exemption removed from TY2025)",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/business-income-receipts-tax-birt/"
+        },
+        {
+          "title": "IRS — Estimated taxes",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+        }
+      ]
+    }
+  ]
+}

@@ -175,11 +175,74 @@ def validate_thresholds(doc: dict) -> None:
             err(where, "source_url must point at irs.gov")
 
 
+def validate_states(doc: dict) -> None:
+    name = "state-estimated-tax.json"
+    items = doc.get("states")
+    if not isinstance(items, list) or not items:
+        err(name, "missing or empty 'states'")
+        return
+
+    check_iso_date(name, doc.get("last_verified", ""))
+    seen: set[str] = set()
+
+    for i, s in enumerate(items):
+        where = f"{name}[{i}]"
+        code = s.get("code", "")
+        if not re.fullmatch(r"[A-Z]{2}", str(code)):
+            err(where, f"code must be a two-letter state code, got {code!r}")
+        if code in seen:
+            err(where, f"duplicate state code {code!r}")
+        seen.add(code)
+
+        kind = s.get("income_tax")
+        if kind not in {"none", "flat", "graduated"}:
+            err(where, f"unexpected income_tax {kind!r}")
+
+        if not s.get("sources"):
+            err(where, "every state must cite at least one official source")
+        for j, src in enumerate(s.get("sources") or []):
+            if not str(src.get("url", "")).startswith("https://"):
+                err(f"{where}.sources[{j}]", "url must be https")
+
+        if kind == "none":
+            if s.get("rate_max_pct") not in (0, 0.0):
+                err(where, "a state with no income tax must have rate_max_pct 0")
+            continue
+
+        for field in ("brackets_single", "brackets_joint", "subtraction", "starts_from",
+                      "estimated_tax_form", "estimated_payment_threshold", "installment_split_pct"):
+            if field not in s:
+                err(where, f"missing field {field!r}")
+
+        if s.get("starts_from") not in {"federal_agi", "schedule_c_net_profit"}:
+            err(where, f"unexpected starts_from {s.get('starts_from')!r}")
+
+        sub = s.get("subtraction") or {}
+        if sub.get("type") not in {"none", "standard_deduction", "personal_exemption"}:
+            err(where, f"unexpected subtraction.type {sub.get('type')!r}")
+
+        split = s.get("installment_split_pct") or []
+        if len(split) != 4 or sum(split) != 100:
+            err(where, f"installment_split_pct must be four percentages summing to 100, got {split!r}")
+
+        for key in ("brackets_single", "brackets_joint"):
+            brackets = s.get(key) or []
+            if brackets and brackets[0].get("over_usd") != 0:
+                err(f"{where}.{key}", "first bracket must start at 0")
+            thresholds = [b.get("over_usd") for b in brackets]
+            if thresholds != sorted(thresholds):
+                err(f"{where}.{key}", "brackets must be sorted by over_usd")
+
+        for d in s.get("due_dates_2026") or []:
+            check_iso_date(f"{where}.due_dates_2026", d.get("due", ""))
+
+
 def main() -> int:
     validate_mileage(load("mileage-rates.json"))
     validate_platforms(load("platforms.json"))
     validate_categories(load("deduction-categories.json"))
     validate_thresholds(load("reporting-thresholds.json"))
+    validate_states(load("state-estimated-tax.json"))
 
     if errors:
         print(f"{len(errors)} problem(s) found:\n")

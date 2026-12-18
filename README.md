@@ -54,6 +54,26 @@ income figure to make it match your bank deposits.
 | [`data/deduction-categories.json`](data/deduction-categories.json) | 18 expense categories with the Schedule C line they belong on, the condition that decides whether they qualify, and the ones that are **not** deductible. |
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
+| [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 8 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
+
+### The two things that actually differ between states
+
+The headline rate is the least useful number in state tax. Two structural facts decide what a
+driver really owes, and `state-estimated-tax.json` records both for every state:
+
+**`starts_from`** — a state that begins at federal adjusted gross income inherits the
+deduction for half of self-employment tax and the federal standard deduction. A state that
+begins at Schedule C net profit does not. New Jersey taxes gig profit at rates starting at
+1.4% and Pennsylvania at a flat 3.07%, yet both start from the profit itself, which is why
+they can collect more than a state with a far higher top rate.
+
+**`conforms_federal_qbi_199a`** — the 20% qualified business income deduction is federal.
+Every state in this dataset that has an income tax declines to copy it, so the same profit
+produces two different taxable incomes on the same tax return.
+
+The `installment_split_pct` field matters for the same reason: it is `[25, 25, 25, 25]` in
+most states but `[30, 40, 0, 30]` in California, so paying the IRS's even quarters to
+California leaves you underpaid in April and June.
 
 ### Shape of a mileage entry
 
@@ -101,6 +121,7 @@ Or clone and use the helpers:
 git clone https://github.com/gigwriteoffs/gig-tax-data
 cd gig-tax-data
 
+python examples/state_tax.py NJ 25680                  # state tax on a profit figure
 python examples/mileage_deduction.py 2026-03-14 4200   # a single date
 python examples/mileage_deduction.py 2025 18000        # a whole, unsplit year
 python scripts/validate.py                             # check every dataset
@@ -115,6 +136,8 @@ in CI, so the dataset announces its own staleness instead of rotting quietly.
 ## Keeping it honest
 
 - **Every rate links to its IRS source.** If you do not trust an entry, click through.
+- **State entries link to the state revenue agency**, not to secondary reporting, and each
+  one was read from the primary source rather than copied from a summary.
 - **`last_verified` is a real date**, not a build timestamp.
 - **The validator checks structure *and* logic** — period continuity, plausible rate
   ranges, source URLs that actually point at irs.gov, cross-references between categories.
