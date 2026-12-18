@@ -1,0 +1,181 @@
+{
+  "$schema": "../schema/mileage-rates.schema.json",
+  "description": "IRS standard mileage rates, in cents per mile. Years where the rate changed mid-year are split into separate periods.",
+  "source": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+  "last_verified": "2026-12-18",
+  "unit": "cents_per_mile",
+  "rates": [
+    {
+      "year": 2026,
+      "period": "2026-07-01/2026-12-31",
+      "business": 76,
+      "charity": 14,
+      "medical_or_military_moving": 23.5,
+      "source": "IR-2026-29",
+      "source_url": "https://www.irs.gov/irb/2026-29_irb"
+    },
+    {
+      "year": 2026,
+      "period": "2026-01-01/2026-06-30",
+      "business": 72.5,
+      "charity": 14,
+      "medical_or_military_moving": 20.5,
+      "source": "IR-2025-128",
+      "source_url": "https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents"
+    },
+    {
+      "year": 2025,
+      "period": "2025-01-01/2025-12-31",
+      "business": 70,
+      "charity": 14,
+      "medical_or_military_moving": 21,
+      "source": "IR-2024-312",
+      "source_url": "https://www.irs.gov/newsroom/irs-increases-the-standard-mileage-rate-for-business-use-in-2025-key-rate-increases-3-cents-to-70-cents-per-mile"
+    },
+    {
+      "year": 2024,
+      "period": "2024-01-01/2024-12-31",
+      "business": 67,
+      "charity": 14,
+      "medical_or_military_moving": 21,
+      "source": "IR-2023-239",
+      "source_url": "https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2024-mileage-rate-increases-to-67-cents-a-mile-up-1-point-5-cents-from-2023"
+    },
+    {
+      "year": 2023,
+      "period": "2023-01-01/2023-12-31",
+      "business": 65.5,
+      "charity": 14,
+      "medical_or_military_moving": 22,
+      "source": "IR-2022-234",
+      "source_url": "https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2023-business-use-increases-3-cents-per-mile"
+    },
+    {
+      "year": 2022,
+      "period": "2022-07-01/2022-12-31",
+      "business": 62.5,
+      "charity": 14,
+      "medical_or_military_moving": 22,
+      "source": "IR-2022-124",
+      "source_url": "https://www.irs.gov/newsroom/irs-increases-mileage-rate-for-remainder-of-2022"
+    },
+    {
+      "year": 2022,
+      "period": "2022-01-01/2022-06-30",
+      "business": 58.5,
+      "charity": 14,
+      "medical_or_military_moving": 18,
+      "source": "IR-2021-251",
+      "source_url": "https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2022"
+    },
+    {
+      "year": 2021,
+      "period": "2021-01-01/2021-12-31",
+      "business": 56,
+      "charity": 14,
+      "medical_or_military_moving": 16,
+      "source": "IR-2020-279",
+      "source_url": "https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2021"
+    },
+    {
+      "year": 2020,
+      "period": "2020-01-01/2020-12-31",
+      "business": 57.5,
+      "charity": 14,
+      "medical_or_military_moving": 17,
+      "source": "IR-2019-215",
+      "source_url": "https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2020"
+    },
+    {
+      "year": 2019,
+      "period": "2019-01-01/2019-12-31",
+      "business": 58,
+      "charity": 14,
+      "medical_or_military_moving": 20,
+      "source": "IR-2018-251",
+      "source_url": "https://www.irs.gov/newsroom/irs-issues-standard-mileage-rates-for-2019"
+    },
+    {
+      "year": 2018,
+      "period": "2018-01-01/2018-12-31",
+      "business": 54.5,
+      "charity": 14,
+      "medical_or_military_moving": 18,
+      "source": "IR-2017-204",
+      "source_url": "https://www.irs.gov/newsroom/standard-mileage-rates-for-2018-up-from-rates-for-2017",
+      "note": "Tax Cuts and Jobs Act suspended the moving expense deduction for most taxpayers from 2018."
+    },
+    {
+      "year": 2017,
+      "period": "2017-01-01/2017-12-31",
+      "business": 53.5,
+      "charity": 14,
+      "medical_or_military_moving": 17,
+      "source": "IR-2016-169",
+      "source_url": "https://www.irs.gov/newsroom/2017-standard-mileage-rates-for-business-medical-and-moving-announced"
+    },
+    {
+      "year": 2016,
+      "period": "2016-01-01/2016-12-31",
+      "business": 54,
+      "charity": 14,
+      "medical_or_military_moving": 19,
+      "source": "IR-2015-137",
+      "source_url": "https://www.irs.gov/newsroom/2016-standard-mileage-rates-for-business-medical-and-moving-announced"
+    },
+    {
+      "year": 2015,
+      "period": "2015-01-01/2015-12-31",
+      "business": 57.5,
+      "charity": 14,
+      "medical_or_military_moving": 23,
+      "source": "IR-2014-114",
+      "source_url": "https://www.irs.gov/newsroom/new-standard-mileage-rates-now-available-business-rate-to-rise-in-2015"
+    },
+    {
+      "year": 2014,
+      "period": "2014-01-01/2014-12-31",
+      "business": 56,
+      "charity": 14,
+      "medical_or_military_moving": 23.5,
+      "source": "IR-2013-95",
+      "source_url": "https://www.irs.gov/newsroom/2014-standard-mileage-rates-for-business-medical-and-moving-announced"
+    },
+    {
+      "year": 2013,
+      "period": "2013-01-01/2013-12-31",
+      "business": 56.5,
+      "charity": 14,
+      "medical_or_military_moving": 24,
+      "source": "IR-2012-95",
+      "source_url": "https://www.irs.gov/newsroom/2013-standard-mileage-rates-up-1-cent-per-mile-for-business-medical-and-moving"
+    },
+    {
+      "year": 2012,
+      "period": "2012-01-01/2012-12-31",
+      "business": 55.5,
+      "charity": 14,
+      "medical_or_military_moving": 23,
+      "source": "IRB-2012-02",
+      "source_url": "https://www.irs.gov/irb/2012-02_IRB#NOT-2012-1"
+    },
+    {
+      "year": 2011,
+      "period": "2011-07-01/2011-12-31",
+      "business": 55.5,
+      "charity": 14,
+      "medical_or_military_moving": 23.5,
+      "source": "IR-2011-69",
+      "source_url": "https://www.irs.gov/newsroom/irs-increases-mileage-rate-to-55-5-cents-per-mile"
+    },
+    {
+      "year": 2011,
+      "period": "2011-01-01/2011-06-30",
+      "business": 51,
+      "charity": 14,
+      "medical_or_military_moving": 19,
+      "source": "IR-2010-119",
+      "source_url": "https://www.irs.gov/newsroom/irs-announces-2011-standard-mileage-rates"
+    }
+  ]
+}

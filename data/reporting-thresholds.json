@@ -1,0 +1,48 @@
+{
+  "$schema": "../schema/reporting-thresholds.schema.json",
+  "description": "Information-return reporting thresholds that decide whether a gig platform sends you a form. Receiving no form never means the income is untaxed.",
+  "source": "https://www.irs.gov/businesses/understanding-your-form-1099-k",
+  "last_verified": "2026-12-18",
+  "important": "All self-employment income must be reported whether or not a form is issued. These thresholds govern the platform's filing obligation, not your reporting obligation.",
+  "forms": [
+    {
+      "form": "1099-K",
+      "issued_by": "third party settlement organizations (payment apps, marketplaces, rideshare platforms)",
+      "current_threshold": {
+        "amount_usd": 20000,
+        "transactions": 200,
+        "logic": "both",
+        "note": "Payments must exceed $20,000 AND more than 200 transactions. Platforms may issue a form below the threshold voluntarily, and some always do."
+      },
+      "reports": "gross",
+      "gotcha": "The amount shown is gross, before the platform's commission and fees were withheld. It is normally higher than what hit your bank account. Deduct the withheld fees as business expenses rather than reporting a smaller income figure.",
+      "source_url": "https://www.irs.gov/businesses/understanding-your-form-1099-k"
+    },
+    {
+      "form": "1099-NEC",
+      "issued_by": "businesses paying nonemployee compensation",
+      "current_threshold": {
+        "amount_usd": 600,
+        "transactions": null,
+        "logic": "amount_only",
+        "note": "Issued when nonemployee compensation for the year reaches the threshold."
+      },
+      "reports": "net_of_platform_fees_varies",
+      "gotcha": "Most delivery platforms report on 1099-NEC. Rideshare platforms often issue both a 1099-K for fares and a 1099-NEC for bonuses and referrals, so the same driver receives two forms covering different money. Adding them to a bank-deposit total double counts.",
+      "source_url": "https://www.irs.gov/forms-pubs/about-form-1099-nec"
+    },
+    {
+      "form": "W-2",
+      "issued_by": "employers",
+      "current_threshold": {
+        "amount_usd": 0,
+        "transactions": null,
+        "logic": "any_amount",
+        "note": "Issued to employees regardless of amount."
+      },
+      "reports": "wages",
+      "gotcha": "If a platform treats you as an employee rather than a contractor, you generally cannot deduct these business expenses on Schedule C at all. Instacart in-store shoppers are the common example.",
+      "source_url": "https://www.irs.gov/forms-pubs/about-form-w-2"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+name: Check IRS for new rates
+
+on:
+  schedule:
+    # The IRS usually publishes the next year's rate in December.
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare dataset against irs.gov
+        run: python scripts/check_irs.py

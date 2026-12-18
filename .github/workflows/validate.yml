@@ -1,0 +1,22 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate datasets
+        run: python scripts/validate.py
+      - name: Smoke test the example
+        run: |
+          python examples/mileage_deduction.py 2025 18000
+          python examples/mileage_deduction.py 2026-03-14 4200
+          python examples/mileage_deduction.py 2026 18000 --split 2026-06-30=9000
