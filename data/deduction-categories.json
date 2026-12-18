@@ -1,5 +1,4 @@
 {
-  "$schema": "../schema/deduction-categories.schema.json",
   "description": "Expense categories commonly claimed by US rideshare and delivery contractors on Schedule C, with the Schedule C line they usually belong on and the condition that decides whether they qualify.",
   "last_verified": "2026-12-18",
   "disclaimer": "This is reference data, not tax advice. Whether any expense is deductible depends on facts this dataset cannot know. Confirm with a tax professional before filing.",
@@ -8,27 +7,40 @@
       "id": "vehicle-standard-mileage",
       "label": "Vehicle — standard mileage method",
       "schedule_c_line": "9",
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Business miles driven, multiplied by the IRS standard rate for the period in which they were driven.",
-      "mutually_exclusive_with": ["vehicle-actual-expenses"],
+      "mutually_exclusive_with": [
+        "vehicle-actual-expenses"
+      ],
       "notes": "Usually the larger deduction for gig work, and far easier to substantiate. If you want the option to switch methods in later years, you generally must choose the standard mileage method in the first year the vehicle is used for business."
     },
     {
       "id": "vehicle-actual-expenses",
       "label": "Vehicle — actual expense method",
       "schedule_c_line": "9",
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Business-use percentage of gas, insurance, repairs, maintenance, depreciation, lease payments and registration.",
-      "mutually_exclusive_with": ["vehicle-standard-mileage"],
+      "mutually_exclusive_with": [
+        "vehicle-standard-mileage"
+      ],
       "notes": "Only worth the paperwork for expensive vehicles or unusually high operating costs. Requires receipts for everything plus a mileage log anyway, because you still need the business-use percentage."
     },
     {
       "id": "commuting-miles",
       "label": "Commuting miles",
       "schedule_c_line": null,
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": false,
       "condition": "Never deductible as such.",
       "notes": "The most common error in gig mileage logs. Driving from home before going online is ordinarily personal commuting. Once you are online and available for work, the character of the miles generally changes. The dividing line matters and is worth getting right."
@@ -37,7 +49,10 @@
       "id": "tolls-parking",
       "label": "Tolls and parking",
       "schedule_c_line": "27a",
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Incurred while working. Parking tickets and traffic fines are never deductible.",
       "notes": "Deductible in addition to the standard mileage rate — the rate does not absorb tolls or parking."
@@ -46,7 +61,10 @@
       "id": "phone-service",
       "label": "Phone service",
       "schedule_c_line": "27a",
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Business-use percentage only, not the whole bill.",
       "notes": "A plausible, documented percentage survives scrutiny. One hundred percent on a phone that is obviously also personal does not."
@@ -55,7 +73,10 @@
       "id": "phone-accessories",
       "label": "Phone mounts, chargers and cables",
       "schedule_c_line": "22",
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Bought for and used in the work vehicle.",
       "notes": "Small, boring, and routinely forgotten across a whole year."
@@ -64,7 +85,9 @@
       "id": "hot-bags",
       "label": "Insulated bags and delivery equipment",
       "schedule_c_line": "22",
-      "applies_to": ["delivery"],
+      "applies_to": [
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Used for deliveries.",
       "notes": "Includes catering bags, drink carriers and dollies."
@@ -73,7 +96,9 @@
       "id": "car-wash-cleaning",
       "label": "Car washes and interior cleaning",
       "schedule_c_line": "27a",
-      "applies_to": ["rideshare"],
+      "applies_to": [
+        "rideshare"
+      ],
       "typically_deductible": true,
       "condition": "Attributable to business use.",
       "notes": "Easier to support for rideshare, where passenger-ready condition is part of the service, than for solo delivery work."
@@ -82,7 +107,9 @@
       "id": "passenger-amenities",
       "label": "Passenger amenities",
       "schedule_c_line": "27a",
-      "applies_to": ["rideshare"],
+      "applies_to": [
+        "rideshare"
+      ],
       "typically_deductible": true,
       "condition": "Provided to passengers, not consumed by the driver.",
       "notes": "Bottled water, mints, tissues, phone charging cables for rider use."
@@ -91,7 +118,10 @@
       "id": "roadside-assistance",
       "label": "Roadside assistance membership",
       "schedule_c_line": "27a",
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Business-use percentage of the membership.",
       "notes": "Only the business share if the vehicle is also personal."
@@ -100,7 +130,10 @@
       "id": "platform-fees",
       "label": "Platform commissions, service fees and booking fees",
       "schedule_c_line": "10",
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Withheld by the platform from gross earnings.",
       "notes": "Critical when income arrives on Form 1099-K, which reports gross. Without deducting these fees you are taxed on money you never received."
@@ -109,7 +142,10 @@
       "id": "mileage-tracking-app",
       "label": "Mileage tracking or bookkeeping subscription",
       "schedule_c_line": "18",
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Used for the business.",
       "notes": "The tool you use to substantiate the deduction is itself a deduction."
@@ -118,7 +154,10 @@
       "id": "health-insurance",
       "label": "Self-employed health insurance",
       "schedule_c_line": null,
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Claimed as an adjustment to income on Schedule 1, not on Schedule C. Not available for any month you were eligible for an employer plan, including a spouse's.",
       "notes": "Frequently missed by people who only think in terms of Schedule C."
@@ -127,7 +166,10 @@
       "id": "se-tax-half",
       "label": "Deductible part of self-employment tax",
       "schedule_c_line": null,
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Automatic adjustment to income, computed on Schedule SE.",
       "notes": "Not an expense you pay or track. Listed here because gig calculators that omit it overstate tax owed."
@@ -136,7 +178,10 @@
       "id": "qbi-deduction",
       "label": "Qualified business income deduction",
       "schedule_c_line": null,
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": true,
       "condition": "Up to 20 percent of qualified business income, subject to income thresholds and limits.",
       "notes": "Applies to net profit after expenses, which is one more reason tracking mileage properly compounds."
@@ -145,7 +190,10 @@
       "id": "clothing-ordinary",
       "label": "Everyday clothing",
       "schedule_c_line": null,
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": false,
       "condition": "Not deductible if suitable for ordinary wear.",
       "notes": "Clothing is deductible only when required for the work and unsuitable for everyday use. Ordinary clothes fail that test even if you only wear them while working."
@@ -154,7 +202,10 @@
       "id": "meals-while-working",
       "label": "Your own meals while working",
       "schedule_c_line": null,
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": false,
       "condition": "Generally not deductible for local work.",
       "notes": "Eating while on shift in your own metropolitan area is a personal expense. The business meal rules are narrower than gig forums suggest."
@@ -163,7 +214,10 @@
       "id": "traffic-fines",
       "label": "Traffic tickets and parking fines",
       "schedule_c_line": null,
-      "applies_to": ["rideshare", "delivery"],
+      "applies_to": [
+        "rideshare",
+        "delivery"
+      ],
       "typically_deductible": false,
       "condition": "Never deductible.",
       "notes": "Fines and penalties paid to a government are specifically disallowed, even when incurred entirely while working."

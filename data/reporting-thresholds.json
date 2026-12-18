@@ -1,5 +1,4 @@
 {
-  "$schema": "../schema/reporting-thresholds.schema.json",
   "description": "Information-return reporting thresholds that decide whether a gig platform sends you a form. Receiving no form never means the income is untaxed.",
   "source": "https://www.irs.gov/businesses/understanding-your-form-1099-k",
   "last_verified": "2026-12-18",

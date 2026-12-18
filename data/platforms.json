@@ -1,5 +1,4 @@
 {
-  "$schema": "../schema/platforms.schema.json",
   "description": "How the major US gig platforms classify workers and report income. Forms issued vary by platform and by what the payment was for; many drivers receive more than one form from the same platform in the same year.",
   "last_verified": "2026-12-18",
   "disclaimer": "Platform practices change. Always reconcile against the tax documents and annual summary the platform actually issues you, not against this table.",
@@ -9,7 +8,10 @@
       "name": "Uber",
       "category": "rideshare",
       "worker_classification": "independent_contractor",
-      "forms_commonly_issued": ["1099-K", "1099-NEC"],
+      "forms_commonly_issued": [
+        "1099-K",
+        "1099-NEC"
+      ],
       "notes": "Rider fares are typically reported on Form 1099-K because Uber acts as a third party settlement organization. Incentives, referrals and bonuses are typically reported on Form 1099-NEC. The 1099-K figure is gross: it includes Uber's service fee and other amounts withheld before payout, so it is normally larger than what reached the bank account. Those withheld fees are generally deductible business expenses rather than money that was never earned.",
       "annual_summary": true,
       "tracks_online_miles": true,
@@ -20,7 +22,10 @@
       "name": "Lyft",
       "category": "rideshare",
       "worker_classification": "independent_contractor",
-      "forms_commonly_issued": ["1099-K", "1099-NEC"],
+      "forms_commonly_issued": [
+        "1099-K",
+        "1099-NEC"
+      ],
       "notes": "Same split as Uber: fares on 1099-K, bonuses and referrals on 1099-NEC. Lyft provides an Annual Summary with gross earnings, fees and a mileage figure.",
       "annual_summary": true,
       "tracks_online_miles": true,
@@ -31,7 +36,9 @@
       "name": "DoorDash",
       "category": "delivery",
       "worker_classification": "independent_contractor",
-      "forms_commonly_issued": ["1099-NEC"],
+      "forms_commonly_issued": [
+        "1099-NEC"
+      ],
       "notes": "Dashers are paid as contractors and typically receive Form 1099-NEC, issued through Stripe. Customer tips are taxable income and are included in earnings.",
       "annual_summary": true,
       "tracks_online_miles": true,
@@ -42,7 +49,9 @@
       "name": "Instacart",
       "category": "delivery",
       "worker_classification": "independent_contractor",
-      "forms_commonly_issued": ["1099-NEC"],
+      "forms_commonly_issued": [
+        "1099-NEC"
+      ],
       "notes": "Full-service shoppers are independent contractors and typically receive Form 1099-NEC. In-store shoppers have historically been classified as employees and receive Form W-2 instead; an employee cannot deduct these expenses on Schedule C.",
       "annual_summary": true,
       "tracks_online_miles": false,
@@ -53,7 +62,9 @@
       "name": "Amazon Flex",
       "category": "delivery",
       "worker_classification": "independent_contractor",
-      "forms_commonly_issued": ["1099-NEC"],
+      "forms_commonly_issued": [
+        "1099-NEC"
+      ],
       "notes": "Delivery partners are contractors and typically receive Form 1099-NEC. Blocks are scheduled, which makes the start and end of a shift unusually easy to evidence.",
       "annual_summary": false,
       "tracks_online_miles": false,
@@ -64,7 +75,9 @@
       "name": "Grubhub",
       "category": "delivery",
       "worker_classification": "independent_contractor",
-      "forms_commonly_issued": ["1099-NEC"],
+      "forms_commonly_issued": [
+        "1099-NEC"
+      ],
       "notes": "Delivery partners are contractors and typically receive Form 1099-NEC.",
       "annual_summary": true,
       "tracks_online_miles": true,
@@ -75,7 +88,10 @@
       "name": "Uber Eats",
       "category": "delivery",
       "worker_classification": "independent_contractor",
-      "forms_commonly_issued": ["1099-K", "1099-NEC"],
+      "forms_commonly_issued": [
+        "1099-K",
+        "1099-NEC"
+      ],
       "notes": "Reported under the same Uber tax documents. A courier who also drives rideshare generally sees both activities combined in the same forms.",
       "annual_summary": true,
       "tracks_online_miles": true,
@@ -86,7 +102,9 @@
       "name": "Walmart Spark",
       "category": "delivery",
       "worker_classification": "independent_contractor",
-      "forms_commonly_issued": ["1099-NEC"],
+      "forms_commonly_issued": [
+        "1099-NEC"
+      ],
       "notes": "Drivers are contractors and typically receive Form 1099-NEC.",
       "annual_summary": false,
       "tracks_online_miles": false,

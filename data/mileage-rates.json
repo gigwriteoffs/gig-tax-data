@@ -1,5 +1,4 @@
 {
-  "$schema": "../schema/mileage-rates.schema.json",
   "description": "IRS standard mileage rates, in cents per mile. Years where the rate changed mid-year are split into separate periods.",
   "source": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
   "last_verified": "2026-12-18",
