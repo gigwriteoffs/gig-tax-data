@@ -40,6 +40,12 @@ $ python examples/mileage_deduction.py 2026 18000 --split 2026-06-30=9000
 200 transactions** — both conditions. The planned drop to $600 is not what the IRS page
 says today, and plenty of published guidance still quotes the number that never took effect.
 
+**The 1099-NEC threshold moved and almost nobody noticed.** For tax years beginning after
+2025 it is **$2,000, not $600**, and it may be indexed for inflation from 2027 (Instructions
+for Forms 1099-MISC and 1099-NEC, rev. 12/2026). The practical effect for a part-time
+driver: a platform that sent a form for 2025 may send nothing for 2026 while the tax owed
+is identical. Anything that hard-codes 600 as "the 1099 threshold" is now wrong.
+
 **Gross is mistaken for net.** Rideshare platforms report fares on Form 1099-K at *gross*,
 before commission. Deduct the withheld fees as expenses; do not quietly report a smaller
 income figure to make it match your bank deposits.

@@ -1,7 +1,7 @@
 {
   "description": "Information-return reporting thresholds that decide whether a gig platform sends you a form. Receiving no form never means the income is untaxed.",
   "source": "https://www.irs.gov/businesses/understanding-your-form-1099-k",
-  "last_verified": "2026-12-18",
+  "last_verified": "2026-12-19",
   "important": "All self-employment income must be reported whether or not a form is issued. These thresholds govern the platform's filing obligation, not your reporting obligation.",
   "forms": [
     {
@@ -21,14 +21,19 @@
       "form": "1099-NEC",
       "issued_by": "businesses paying nonemployee compensation",
       "current_threshold": {
-        "amount_usd": 600,
+        "amount_usd": 2000,
         "transactions": null,
         "logic": "amount_only",
-        "note": "Issued when nonemployee compensation for the year reaches the threshold."
+        "note": "Raised from $600 to $2,000 for tax years beginning after 2025, so 2026 payments use $2,000. The threshold may be adjusted for inflation beginning in calendar year 2027. Same threshold now applies to most 1099-MISC boxes (rents, prizes, other income, medical payments)."
+      },
+      "previous_threshold": {
+        "amount_usd": 600,
+        "applies_through_tax_year": 2025
       },
       "reports": "net_of_platform_fees_varies",
-      "gotcha": "Most delivery platforms report on 1099-NEC. Rideshare platforms often issue both a 1099-K for fares and a 1099-NEC for bonuses and referrals, so the same driver receives two forms covering different money. Adding them to a bank-deposit total double counts.",
-      "source_url": "https://www.irs.gov/forms-pubs/about-form-1099-nec"
+      "gotcha": "Most delivery platforms report on 1099-NEC. Rideshare platforms often issue both a 1099-K for fares and a 1099-NEC for bonuses and referrals, so the same driver receives two forms covering different money. Adding them to a bank-deposit total double counts. The threshold change also means a part-time driver who got a form for 2025 may get nothing for 2026 while owing exactly the same tax.",
+      "new_for_2026": "Boxes 1b and 13a were added to Form 1099-NEC to report cash tips, under P.L. 119-21 section 70201.",
+      "source_url": "https://www.irs.gov/instructions/i1099mec"
     },
     {
       "form": "W-2",
