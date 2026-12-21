@@ -1,9 +1,9 @@
 {
   "description": "State-level rules that decide what a US gig worker owes beyond the federal return: individual income tax rates, what the state subtracts before applying them, which federal deductions the state refuses to copy, and the estimated-payment form, threshold and installment split for each state.",
   "tax_year": 2026,
-  "last_verified": "2026-12-18",
-  "important": "Two things drive the real difference between states. First, the base: a state that starts from federal adjusted gross income inherits the self-employment-tax deduction and the standard deduction, while a state that starts from Schedule C net profit does not. Second, conformity: most states do not copy the 20% qualified business income deduction. The top headline rate is almost never the rate a working driver pays.",
-  "coverage": "Eight states verified so far against the state agencies cited in each entry. Not a complete list of US states.",
+  "last_verified": "2026-12-21",
+  "important": "Two things drive the real difference between states. First, the base: a state that starts from federal adjusted gross income inherits the self-employment-tax deduction and the standard deduction, while a state that starts from Schedule C net profit does not. Second, conformity: most states do not copy the 20% qualified business income deduction. The top headline rate is almost never the rate a working driver pays. Third: a state without an income tax is not always a state without a tax on driving - Washington classifies ride share and delivery drivers under a gross-receipts public utility tax.",
+  "coverage": "Ten states verified so far against the state agencies cited in each entry. Not a complete list of US states.",
   "methodology": "Each entry was read from the state revenue agency primary sources linked in its sources array, not from secondary reporting. The same worked example is published for every state at https://gigwriteoffs.com/states/ so the numbers can be compared.",
   "worked_example": {
     "note": "Single filer, no other income, published on every state page for comparability.",
@@ -784,6 +784,179 @@
         },
         {
           "title": "IRS — Estimated taxes",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+        }
+      ]
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "slug": "washington",
+      "income_tax": "none",
+      "guide_url": "https://gigwriteoffs.com/states/washington/",
+      "agency": "Washington Department of Revenue (DOR)",
+      "rate_min_pct": 0,
+      "rate_max_pct": 0,
+      "note": "No individual income tax for the 2026 tax year. Senate Bill 6346 (2026) creates a 9.9% income tax from January 1, 2028 on individuals and joint filers with annual adjusted gross income over $1,000,000; first returns due in 2029. Washington instead taxes the driving activity itself: DOR classifies ride share and food delivery drivers under the public utility tax, a gross-receipts tax charged in lieu of the business and occupation tax.",
+      "gross_receipts_tax": {
+        "name": "Public utility tax",
+        "applies_to": "DOR lists 'Ride Share/Food Delivery Drivers' under Urban Transportation and Motor Transportation public utility tax (WAC 458-20-180).",
+        "in_lieu_of": "business and occupation (B&O) tax",
+        "base": "gross income, with no deduction for mileage or expenses",
+        "rates_pct": {
+          "urban_transportation": 0.642,
+          "motor_transportation": 1.926
+        },
+        "urban_transportation_definition": "RCW 82.16.010: conveying persons or property for hire entirely within a city or town, or within five miles of its corporate limits, or between towns whose limits are less than five miles apart.",
+        "monthly_exemption_usd": 2000,
+        "monthly_exemption_is_a_cliff": true,
+        "monthly_exemption_note": "RCW 82.16.040 exempts a person whose total gross income is less than $2,000 for a monthly period, but states that at $2,000 or more 'no exemption or deductions from the gross operating revenue is allowed' - crossing the line makes the whole month's gross taxable. Returns may still be required while exempt.",
+        "business_license_threshold_usd": 12000,
+        "business_license_note": "DOR requires a business license once gross income is $12,000 per year or more, among other triggers."
+      },
+      "future_income_tax": {
+        "effective_date": "2028-01-01",
+        "rate_pct": 9.9,
+        "agi_threshold_usd": 1000000,
+        "first_return_due_year": 2029,
+        "authority": "Senate Bill 6346 (2026 Washington State Legislature)"
+      },
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "WA DOR - Income tax (no individual income tax; 9.9% from Jan. 1, 2028 over $1 million AGI)",
+          "url": "https://dor.wa.gov/taxes-rates/income-tax"
+        },
+        {
+          "title": "Washington State Legislature - Senate Bill 6346 (2026)",
+          "url": "https://app.leg.wa.gov/billsummary/?BillNumber=6346&Year=2025&Initiative=false"
+        },
+        {
+          "title": "WA DOR - Tax classifications for common business activities (Ride Share / Food Delivery Drivers)",
+          "url": "https://dor.wa.gov/file-pay-taxes/before-i-file/tax-classifications-common-business-activities"
+        },
+        {
+          "title": "WA DOR - Public utility tax rates (urban 0.642%, motor 1.926%; in lieu of B&O)",
+          "url": "https://dor.wa.gov/taxes-rates/other-taxes/public-utility-tax"
+        },
+        {
+          "title": "RCW 82.16.010 - definitions of urban transportation and motor transportation business",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=82.16.010"
+        },
+        {
+          "title": "RCW 82.16.040 - exemption below $2,000 of gross income in a monthly period",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=82.16.040"
+        },
+        {
+          "title": "WA DOR - Apply for a business license ($12,000 of gross income a year)",
+          "url": "https://dor.wa.gov/open-business/apply-business-license"
+        },
+        {
+          "title": "IRS - Estimated taxes",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+        }
+      ]
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "slug": "arizona",
+      "income_tax": "flat",
+      "guide_url": "https://gigwriteoffs.com/states/arizona/",
+      "agency": "Arizona Department of Revenue (ADOR)",
+      "rate_min_pct": 2.5,
+      "rate_max_pct": 2.5,
+      "brackets_single": [
+        {
+          "over_usd": 0,
+          "rate_pct": 2.5
+        }
+      ],
+      "brackets_joint": [
+        {
+          "over_usd": 0,
+          "rate_pct": 2.5
+        }
+      ],
+      "subtraction": {
+        "type": "standard_deduction",
+        "single_usd": 15750,
+        "joint_usd": 31500,
+        "head_of_household_usd": 23625,
+        "tax_year_of_amounts": 2025,
+        "note": "A.R.S. 43-1041(A) amounts, which subsection (H) indexes for inflation the same way IRC 63 indexes the federal basic standard deduction. ADOR had not published 2026 figures as of 2026-12-21, and its own 2026 Form 140ES worksheet instructs filers to enter the total allowable 2025 standard deduction on line 15. From tax years beginning after 2025, A.R.S. 43-1041(I)(2) increases the standard deduction by the full amount of IRC 170(c) charitable contributions, capped at $1,000 single / $2,000 joint."
+      },
+      "starts_from": "federal_agi",
+      "conforms_federal_qbi_199a": false,
+      "estimated_tax_form": "140ES",
+      "estimated_payment_threshold": "Arizona gross income (federal AGI for a full-year resident) over $75,000 - $150,000 married filing jointly - in both 2025 and 2026; both tests must be met",
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "safe_harbor": "90% of the current year's tax or 100% of the prior year's tax, the prior-year option only if an Arizona return was required and filed for that year",
+      "underpayment_penalty": "Interest on the underpayment, figured on Form 221, capped at 10% of the underpayment",
+      "note": "Flat 2.5% confirmed in the 2026 Form 140ES booklet. The Arizona small business income election (Form 140-SBI) is also taxed at 2.5% for tax years beginning after December 31, 2022 (A.R.S. 43-1711), so it does not lower a driver's rate. Because Arizona starts from federal AGI and the 20% qualified business income deduction is taken after AGI, section 199A never reduces Arizona taxable income.",
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ADOR - Individual Estimated Tax Payments ($75,000 / $150,000 two-year test, 90% / 100% safe harbor)",
+          "url": "https://azdor.gov/individuals/individual-estimated-tax-payments"
+        },
+        {
+          "title": "ADOR - 2026 Individual Estimated Tax Payment Booklet, Form 140ES (2.5% rate; use the 2025 standard deduction on line 15)",
+          "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140ESBooklet.pdf"
+        },
+        {
+          "title": "A.R.S. 43-1041 - Optional standard deduction (amounts, IRC 63 indexing, charitable increase from 2026)",
+          "url": "https://www.azleg.gov/ars/43/01041.htm"
+        },
+        {
+          "title": "A.R.S. 43-1711 - Arizona small business income tax rate (2.5% from tax year 2023)",
+          "url": "https://www.azleg.gov/ars/43/01711.htm"
+        },
+        {
+          "title": "ADOR - Small Business Income and Surcharge Guidance (Senate Bill 1783)",
+          "url": "https://azdor.gov/individuals/small-business-income-and-surcharge-guidance"
+        },
+        {
+          "title": "IRS - Estimated taxes",
           "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
         }
       ]

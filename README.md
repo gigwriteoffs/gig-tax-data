@@ -60,7 +60,7 @@ income figure to make it match your bank deposits.
 | [`data/deduction-categories.json`](data/deduction-categories.json) | 18 expense categories with the Schedule C line they belong on, the condition that decides whether they qualify, and the ones that are **not** deductible. |
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
-| [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 8 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
+| [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 10 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
 
 ### The two things that actually differ between states
 
@@ -80,6 +80,34 @@ produces two different taxable incomes on the same tax return.
 The `installment_split_pct` field matters for the same reason: it is `[25, 25, 25, 25]` in
 most states but `[30, 40, 0, 30]` in California, so paying the IRS's even quarters to
 California leaves you underpaid in April and June.
+
+### No income tax is not the same as no tax on driving
+
+Washington is the entry worth reading before you repeat "Washington has no state tax."
+It is true for income tax in 2026, and the state still taxes the activity: Washington DOR's
+own table of tax classifications files **"Ride Share/Food Delivery Drivers"** under the
+**public utility tax** — 0.642% for urban transportation, 1.926% for motor transportation —
+charged on *gross income* in lieu of the business and occupation tax, with no deduction for
+mileage or expenses. That is recorded in a `gross_receipts_tax` object on the Washington entry.
+
+The exemption there is the part that gets copied wrong. RCW 82.16.040 exempts a person whose
+total gross income is **less than $2,000 for a monthly period** — but it also says that at
+$2,000 or more "no exemption or deductions from the gross operating revenue is allowed."
+It is a cliff, not an allowance: it does not shave $2,000 off a good month, it stops applying
+to the month entirely. Hence `monthly_exemption_is_a_cliff: true`.
+
+Washington also has a future income tax on the books: Senate Bill 6346 (2026) imposes 9.9%
+from January 1, 2028 on adjusted gross income over $1 million, first returns due in 2029.
+That is in `future_income_tax`, not in `rate_max_pct`, because it is not the 2026 rate.
+
+### When the state has not published its own 2026 number
+
+Arizona's `subtraction` object carries `tax_year_of_amounts: 2025`. That is not an oversight.
+A.R.S. 43-1041 sets the standard deduction at $15,750 / $31,500 / $23,625 and has ADOR index
+it like the federal basic standard deduction under IRC 63 — but as of December 2026 the 2026
+figures were still unpublished, and ADOR's own 2026 Form 140ES worksheet tells filers to enter
+their **2025** standard deduction on line 15. Where a state tells you to use last year's
+number, this dataset uses last year's number and says so, rather than inventing an indexed one.
 
 ### Shape of a mileage entry
 
