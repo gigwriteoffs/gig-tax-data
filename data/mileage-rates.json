@@ -1,8 +1,15 @@
 {
   "description": "IRS standard mileage rates, in cents per mile. Years where the rate changed mid-year are split into separate periods.",
   "source": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-  "last_verified": "2026-12-18",
+  "last_verified": "2026-12-22",
   "unit": "cents_per_mile",
+  "next_year": {
+    "year": 2027,
+    "published": false,
+    "checked": "2026-12-22",
+    "note": "As of 2026-12-22 the IRS has not published a standard mileage rate for 2027. The rate table on irs.gov still ends with the 2026-07-01/2026-12-31 period, and the newest release in the IRS newsroom is IR-2026-151 (11 Dec 2026). Do not extrapolate a 2027 rate: 2026 alone had two different rates, so the trend tells you nothing. Until the IRS publishes it, 2027 mileage is unknown, not 76 cents.",
+    "watch_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+  },
   "rates": [
     {
       "year": 2026,

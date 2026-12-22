@@ -43,6 +43,19 @@ def validate_mileage(doc: dict) -> None:
         return
 
     check_iso_date(name, doc.get("last_verified", ""))
+
+    # Optional block that says, with a date, that the next year's rate is not out yet.
+    nxt = doc.get("next_year")
+    if isinstance(nxt, dict):
+        if not isinstance(nxt.get("published"), bool):
+            err(name, "next_year.published must be true or false")
+        check_iso_date(f"{name}.next_year", nxt.get("checked", ""))
+        for field in ("year", "note", "watch_url"):
+            if field not in nxt:
+                err(f"{name}.next_year", f"missing field {field!r}")
+        if nxt.get("published") is False and any(r.get("year") == nxt.get("year") for r in rates):
+            err(name, f"next_year says {nxt.get('year')} is unpublished but rates contain that year")
+
     seen_periods: set[str] = set()
 
     for i, r in enumerate(rates):

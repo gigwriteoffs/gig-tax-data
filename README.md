@@ -167,12 +167,38 @@ in CI, so the dataset announces its own staleness instead of rotting quietly.
 
 ---
 
+## Not writing code? Embed the calculator instead
+
+Most people who land here want one thing: the mileage number, correct for 2026, on a page
+their readers already visit. You do not need this repo for that — the same calculation is
+published as an embeddable widget:
+
+```html
+<iframe src="https://gigwriteoffs.com/embed/mileage-calculator/" title="2026 IRS mileage deduction calculator" width="100%" height="690" style="border:1px solid #e5e7eb;border-radius:12px;max-width:640px" loading="lazy"></iframe>
+<p>Calculator by <a href="https://gigwriteoffs.com/mileage-calculator/">GigWriteOffs</a> — 2026 IRS mileage rates (72.5¢ Jan–Jun, 76¢ Jul–Dec).</p>
+```
+
+Free for any site including commercial ones, no API key and no sign-up. It sets no cookies,
+loads no analytics and no third-party scripts, and makes no network request after the page
+itself — the arithmetic runs in the visitor's browser, so nothing a reader types reaches us
+or you. When the IRS changes a rate we change the widget and your page follows, which is the
+whole point of embedding instead of typing a rate into an article.
+
+Also available in Spanish (`/es/embed/mileage-calculator/`) and Russian
+(`/ru/embed/mileage-calculator/`). Measured heights, an optional auto-resize snippet and the
+terms of use: [gigwriteoffs.com/widget/](https://gigwriteoffs.com/widget/).
+
+---
+
 ## Keeping it honest
 
 - **Every rate links to its IRS source.** If you do not trust an entry, click through.
 - **State entries link to the state revenue agency**, not to secondary reporting, and each
   one was read from the primary source rather than copied from a summary.
 - **`last_verified` is a real date**, not a build timestamp.
+- **A missing number is recorded as missing.** `mileage-rates.json` carries a `next_year`
+  block saying, with the date we checked, that the IRS has not published a 2027 rate yet.
+  Guessing it from the trend would be wrong in both directions: 2026 alone had two rates.
 - **The validator checks structure *and* logic** — period continuity, plausible rate
   ranges, source URLs that actually point at irs.gov, cross-references between categories.
 - **Corrections are welcome.** Open an issue with the IRS citation and it gets fixed.
@@ -191,7 +217,7 @@ Most useful contributions, in order:
 
 1. A correction with an IRS citation
 2. A new platform entry, with a note on what its mileage figure actually counts
-3. State-level data — currently out of scope, but a well-structured proposal is welcome
+3. A state not yet in `state-estimated-tax.json`, sourced from that state's revenue agency
 
 Run `python scripts/validate.py` before opening a pull request. CI runs it too.
 
