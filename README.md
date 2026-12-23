@@ -61,6 +61,8 @@ income figure to make it match your bank deposits.
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
 | [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 10 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
+| [`data/federal-tax-2026.json`](data/federal-tax-2026.json) | The federal side of the same calculation: self-employment tax rates and wage base, 2026 standard deduction, all three rate schedules, and the section 199A rules as amended for 2026. |
+| [`data/benchmarks-2026.csv`](data/benchmarks-2026.csv) | 192 worked scenarios: 8 income levels x 8 mileage levels x 3 filing statuses, with every intermediate figure. Generated from the file above and re-checked row by row in CI. |
 
 ### The two things that actually differ between states
 
@@ -109,6 +111,53 @@ figures were still unpublished, and ADOR's own 2026 Form 140ES worksheet tells f
 their **2025** standard deduction on line 15. Where a state tells you to use last year's
 number, this dataset uses last year's number and says so, rather than inventing an indexed one.
 
+### The section 199A change nobody has updated yet
+
+Almost every page explaining the qualified business income deduction still says the same
+thing: "20% of your business profit." For tax year 2026 that sentence is incomplete in both
+directions, and `federal-tax-2026.json` records why.
+
+OBBBA section 70105 amended IRC 199A(i) for tax years beginning after 31 December 2025:
+
+- the deduction is **at least $400**, and
+- you need **at least $1,000 of qualified business income** to get anything at all.
+
+Both amounts are inflation-adjusted for tax years beginning after 2026. For a driver who
+cleared $900 of profit after mileage, the deduction went from "20% of $900" to zero. For a
+driver with a small profit and little taxable income, the $400 floor is larger than the
+20% figure. Neither case is exotic — part-time delivery with a lot of miles lands there
+routinely. Source: [Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf),
+section 2.12.
+
+The validator refuses to accept any other pair of numbers for 2026 without a source, because
+this is the field most likely to be "fixed" back to the old rule by someone working from memory.
+
+### The benchmark CSV, and why a generated file lives in a data repo
+
+`benchmarks-2026.csv` is output, not input: every row is computed from
+`federal-tax-2026.json` and `mileage-rates.json`. It is published anyway because the useful
+thing about tax arithmetic is rarely one number — it is the shape. Reading down a column
+shows what another 10,000 miles does to the same income; reading across a row shows that the
+filing-status gap is smaller than people expect, because self-employment tax does not care
+about filing status.
+
+Columns: `gross_income`, `annual_miles`, `filing_status`, `mileage_deduction`,
+`other_expenses`, `net_profit`, `se_tax`, `qbi_deduction`, `taxable_income`,
+`federal_income_tax`, `total_federal_tax`, `effective_rate_on_gross_pct`,
+`effective_rate_on_net_pct`, `quarterly_payment`.
+
+Assumptions, stated once: Schedule C sole proprietor, no other income, standard mileage
+method, half the miles in each 2026 rate period, **zero other expenses** (so the grid
+isolates the effect of miles), no credits, no state tax. `other_expenses` is a real column
+rather than a hidden constant precisely so it is obvious that it is zero.
+
+`scripts/validate.py` recomputes all 192 rows and fails if any cell drifts by more than a
+cent from the published inputs. A generated file that nobody checks is how stale numbers
+spread; this one cannot go stale quietly.
+
+The same tables, with the method written out in English, Spanish and Russian:
+<https://gigwriteoffs.com/benchmarks/>
+
 ### Shape of a mileage entry
 
 ```json
@@ -155,6 +204,7 @@ Or clone and use the helpers:
 git clone https://github.com/gigwriteoffs/gig-tax-data
 cd gig-tax-data
 
+python examples/federal_tax.py 45000 24000 --other 1500  # a whole federal year
 python examples/state_tax.py NJ 25680                  # state tax on a profit figure
 python examples/mileage_deduction.py 2026-03-14 4200   # a single date
 python examples/mileage_deduction.py 2025 18000        # a whole, unsplit year

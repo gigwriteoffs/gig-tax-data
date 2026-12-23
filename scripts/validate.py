@@ -250,12 +250,152 @@ def validate_states(doc: dict) -> None:
             check_iso_date(f"{where}.due_dates_2026", d.get("due", ""))
 
 
+def validate_federal(doc: dict) -> None:
+    name = "federal-tax-2026.json"
+    if not doc:
+        err(name, "missing or unreadable")
+        return
+    check_iso_date(name, doc.get("last_verified", ""))
+
+    se = doc.get("self_employment_tax", {})
+    for field, lo, hi in (("net_earnings_factor", 0.5, 1.0), ("social_security_pct", 1, 25),
+                          ("medicare_pct", 0.5, 10), ("combined_pct", 1, 35)):
+        v = se.get(field)
+        if not isinstance(v, (int, float)) or not lo <= v <= hi:
+            err(f"{name}.self_employment_tax", f"{field} is not plausible: {v!r}")
+    if round(se.get("social_security_pct", 0) + se.get("medicare_pct", 0), 2) != se.get("combined_pct"):
+        err(f"{name}.self_employment_tax", "combined_pct is not the sum of its parts")
+    if not isinstance(se.get("social_security_wage_base_usd"), int):
+        err(f"{name}.self_employment_tax", "social_security_wage_base_usd must be an integer")
+
+    statuses = ("single", "married_filing_jointly", "head_of_household")
+    sd = doc.get("standard_deduction_usd", {})
+    for st in statuses:
+        if not isinstance(sd.get(st), int):
+            err(f"{name}.standard_deduction_usd", f"missing or non-integer {st}")
+
+    for st in statuses:
+        br = doc.get("brackets", {}).get(st) or []
+        if not br:
+            err(f"{name}.brackets", f"missing {st}")
+            continue
+        if br[0].get("over_usd") != 0:
+            err(f"{name}.brackets.{st}", "first bracket must start at 0")
+        overs = [b.get("over_usd") for b in br]
+        rates = [b.get("rate_pct") for b in br]
+        if overs != sorted(overs) or len(set(overs)) != len(overs):
+            err(f"{name}.brackets.{st}", "thresholds must increase")
+        if rates != sorted(rates) or len(set(rates)) != len(rates):
+            err(f"{name}.brackets.{st}", "rates must increase")
+
+    q = doc.get("qbi_section_199a", {})
+    # The 2026 floor is the easiest thing in this file to get wrong, so it is checked hard.
+    if q.get("minimum_deduction_usd") != 400 or q.get("minimum_qbi_to_qualify_usd") != 1000:
+        err(f"{name}.qbi_section_199a",
+            "for 2026 the minimum deduction is $400 and the minimum qualifying QBI is $1,000 "
+            "(OBBBA sec. 70105); change these only with a source")
+    if q.get("effective_for_tax_years_beginning_after") != 2025:
+        err(f"{name}.qbi_section_199a", "the minimum deduction applies to tax years beginning after 2025")
+
+    for url in doc.get("sources", []):
+        if not url.startswith("https://www.irs.gov/"):
+            err(name, f"source must point at irs.gov, got {url!r}")
+
+
+def validate_benchmarks(fed: dict) -> None:
+    """Recompute every row of the benchmark CSV from federal-tax-2026.json.
+
+    The CSV is generated output, so the only question worth asking is whether it still
+    agrees with the inputs published next to it. If someone edits a rate and forgets the
+    CSV, this fails.
+    """
+    name = "benchmarks-2026.csv"
+    path = DATA / name
+    if not path.exists():
+        err(name, "missing")
+        return
+    if not fed:
+        return
+
+    mileage = load("mileage-rates.json")
+    periods = sorted((r for r in mileage.get("rates", []) if r.get("year") == 2026),
+                     key=lambda r: r.get("period", ""))
+    if len(periods) != 2:
+        err(name, "expected exactly two 2026 mileage periods to split the year")
+        return
+    r1, r2 = (p["business"] / 100 for p in periods)
+
+    se_cfg, q_cfg = fed["self_employment_tax"], fed["qbi_section_199a"]
+    sd, brackets = fed["standard_deduction_usd"], fed["brackets"]
+
+    def income_tax(taxable: float, br: list[dict]) -> float:
+        tax = 0.0
+        for i, b in enumerate(br):
+            low = b["over_usd"]
+            high = br[i + 1]["over_usd"] if i + 1 < len(br) else float("inf")
+            if taxable > low:
+                tax += (min(taxable, high) - low) * b["rate_pct"] / 100
+        return tax
+
+    lines = path.read_text(encoding="utf-8").strip().splitlines()
+    header = lines[0].split(",")
+    expected = ["gross_income", "annual_miles", "filing_status", "mileage_deduction", "other_expenses",
+                "net_profit", "se_tax", "qbi_deduction", "taxable_income", "federal_income_tax",
+                "total_federal_tax", "effective_rate_on_gross_pct", "effective_rate_on_net_pct",
+                "quarterly_payment"]
+    if header != expected:
+        err(name, f"unexpected columns: {header}")
+        return
+
+    checked = 0
+    for n, line in enumerate(lines[1:], start=2):
+        cells = line.split(",")
+        if len(cells) != len(expected):
+            err(f"{name}:{n}", "wrong number of columns")
+            continue
+        gross, miles = float(cells[0]), float(cells[1])
+        filing = cells[2]
+        if filing not in sd:
+            err(f"{name}:{n}", f"unknown filing_status {filing!r}")
+            continue
+
+        deduction = miles / 2 * r1 + miles / 2 * r2
+        net = gross - deduction
+        if net <= 0:
+            se = qbi = taxable = tax = 0.0
+        else:
+            base = net * se_cfg["net_earnings_factor"]
+            se = 0.0 if base < se_cfg["filing_floor_net_earnings_usd"] else (
+                min(base, se_cfg["social_security_wage_base_usd"]) * se_cfg["social_security_pct"] / 100
+                + base * se_cfg["medicare_pct"] / 100)
+            agi = net - se * se_cfg["deductible_share_of_se_tax"]
+            before = max(0.0, agi - sd[filing])
+            qbi = 0.0 if agi < q_cfg["minimum_qbi_to_qualify_usd"] else max(
+                float(q_cfg["minimum_deduction_usd"]), q_cfg["rate_pct"] / 100 * min(agi, before))
+            taxable = max(0.0, before - qbi)
+            tax = income_tax(taxable, brackets[filing])
+
+        for column, value in (("mileage_deduction", deduction), ("net_profit", net), ("se_tax", se),
+                              ("qbi_deduction", qbi), ("taxable_income", taxable),
+                              ("federal_income_tax", tax), ("total_federal_tax", se + tax)):
+            got = float(cells[expected.index(column)])
+            if abs(got - value) > 0.01:
+                err(f"{name}:{n}", f"{column} is {got}, recomputed {value:.2f}")
+        checked += 1
+
+    if checked < 100:
+        err(name, f"only {checked} rows — the published grid should be larger")
+
+
 def main() -> int:
     validate_mileage(load("mileage-rates.json"))
     validate_platforms(load("platforms.json"))
     validate_categories(load("deduction-categories.json"))
     validate_thresholds(load("reporting-thresholds.json"))
     validate_states(load("state-estimated-tax.json"))
+    federal = load("federal-tax-2026.json")
+    validate_federal(federal)
+    validate_benchmarks(federal)
 
     if errors:
         print(f"{len(errors)} problem(s) found:\n")

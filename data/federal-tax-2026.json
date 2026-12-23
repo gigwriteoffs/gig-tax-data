@@ -1,0 +1,110 @@
+{
+  "description": "Federal figures needed to turn a gig driver's gross platform earnings into a 2026 tax bill: self-employment tax, standard deduction, rate schedules and the section 199A deduction. Published so the benchmark CSV in this repository can be recomputed from scratch.",
+  "tax_year": 2026,
+  "last_verified": "2026-12-23",
+  "applies_to": "individual filing Schedule C (sole proprietor, no employees), US federal only",
+  "sources": [
+    "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes",
+    "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+    "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+    "https://www.irs.gov/newsroom/qualified-business-income-deduction"
+  ],
+  "self_employment_tax": {
+    "net_earnings_factor": 0.9235,
+    "social_security_pct": 12.4,
+    "medicare_pct": 2.9,
+    "combined_pct": 15.3,
+    "social_security_wage_base_usd": 184500,
+    "filing_floor_net_earnings_usd": 400,
+    "deductible_share_of_se_tax": 0.5,
+    "note": "The 12.4% part stops at the wage base; the 2.9% Medicare part never stops. W-2 Social Security wages count against the same wage base. No SE tax is due below $400 of net earnings, but Schedule C is still filed.",
+    "additional_medicare_tax": {
+      "rate_pct": 0.9,
+      "thresholds_usd": {
+        "single": 200000,
+        "married_filing_jointly": 250000,
+        "married_filing_separately": 125000,
+        "head_of_household": 200000
+      },
+      "note": "Not included in the benchmark CSV — no benchmark scenario reaches the threshold."
+    },
+    "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+  },
+  "standard_deduction_usd": {
+    "single": 16100,
+    "married_filing_jointly": 32200,
+    "married_filing_separately": 16100,
+    "head_of_household": 24150,
+    "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+  },
+  "brackets": {
+    "note": "Each entry applies from 'over_usd' up to the next entry's 'over_usd'. Rev. Proc. 2025-32, section 3 (IRC 1(j)(2)).",
+    "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+    "single": [
+      { "over_usd": 0, "rate_pct": 10 },
+      { "over_usd": 12400, "rate_pct": 12 },
+      { "over_usd": 50400, "rate_pct": 22 },
+      { "over_usd": 105700, "rate_pct": 24 },
+      { "over_usd": 201775, "rate_pct": 32 },
+      { "over_usd": 256225, "rate_pct": 35 },
+      { "over_usd": 640600, "rate_pct": 37 }
+    ],
+    "married_filing_jointly": [
+      { "over_usd": 0, "rate_pct": 10 },
+      { "over_usd": 24800, "rate_pct": 12 },
+      { "over_usd": 100800, "rate_pct": 22 },
+      { "over_usd": 211400, "rate_pct": 24 },
+      { "over_usd": 403550, "rate_pct": 32 },
+      { "over_usd": 512450, "rate_pct": 35 },
+      { "over_usd": 768700, "rate_pct": 37 }
+    ],
+    "head_of_household": [
+      { "over_usd": 0, "rate_pct": 10 },
+      { "over_usd": 17700, "rate_pct": 12 },
+      { "over_usd": 67450, "rate_pct": 22 },
+      { "over_usd": 105700, "rate_pct": 24 },
+      { "over_usd": 201750, "rate_pct": 32 },
+      { "over_usd": 256200, "rate_pct": 35 },
+      { "over_usd": 640600, "rate_pct": 37 }
+    ]
+  },
+  "qbi_section_199a": {
+    "rate_pct": 20,
+    "new_for_2026": true,
+    "minimum_deduction_usd": 400,
+    "minimum_qbi_to_qualify_usd": 1000,
+    "effective_for_tax_years_beginning_after": 2025,
+    "amounts_indexed_for_tax_years_beginning_after": 2026,
+    "statute": "P.L. 119-21 (OBBBA) section 70105, amending IRC section 199A(i)",
+    "note": "For 2026 the section 199A deduction is the greater of the usual 20%-of-QBI calculation (capped by the taxable income limitation) or a $400 minimum — but only if qualified business income is at least $1,000. A driver with less than $1,000 of QBI now gets nothing. Both amounts are inflation-adjusted after 2026.",
+    "qbi_base_for_a_sole_proprietor": "Schedule C net profit minus the deductible half of self-employment tax",
+    "threshold_amount_usd": {
+      "married_filing_jointly": 403500,
+      "married_filing_separately": 201775,
+      "all_other_returns": 201750
+    },
+    "phase_in_range_top_usd": {
+      "married_filing_jointly": 553500,
+      "married_filing_separately": 276775,
+      "all_other_returns": 276750
+    },
+    "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+  },
+  "order_of_operations": [
+    "net profit = gross platform earnings - mileage deduction - other business expenses (Schedule C)",
+    "self-employment tax = rates above applied to net profit x 0.9235, if that figure is at least $400 (Schedule SE)",
+    "adjusted gross income = net profit - half of the self-employment tax",
+    "taxable income before 199A = AGI - standard deduction (not below zero)",
+    "section 199A deduction = 0 if QBI < $1,000, otherwise max($400, 20% x min(QBI, taxable income before 199A))",
+    "taxable income = taxable income before 199A - section 199A deduction (not below zero)",
+    "income tax = brackets above applied to taxable income",
+    "total federal tax = self-employment tax + income tax"
+  ],
+  "deliberately_excluded": [
+    "state and local income tax (see state-estimated-tax.json)",
+    "credits such as the earned income tax credit and the child tax credit",
+    "retirement plan contributions, self-employed health insurance, home office",
+    "section 179 and bonus depreciation (these require the actual-expense method, not standard mileage)",
+    "W-2 income, spouse income and itemized deductions"
+  ]
+}
