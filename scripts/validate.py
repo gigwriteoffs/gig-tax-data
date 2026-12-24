@@ -387,12 +387,64 @@ def validate_benchmarks(fed: dict) -> None:
         err(name, f"only {checked} rows — the published grid should be larger")
 
 
+def validate_deadlines(doc: dict) -> None:
+    """State estimated-tax deadlines.
+
+    The whole point of this file is that the federal calendar is not universal, so the
+    checks are about honesty rather than completeness: every record must carry the
+    agency source it was read from and the date it was read, the dates must be real
+    ISO dates, and `follows_federal_schedule` must agree with the dates themselves
+    (that flag is what consumers branch on, so it must never drift from the data).
+    """
+    name = "state-estimated-tax-deadlines.json"
+    fed = doc.get("federal_schedule") or {}
+    fed_dates = {q: fed.get(q) for q in ("q1", "q2", "q3", "q4")}
+    for q, value in fed_dates.items():
+        check_iso_date(f"{name} federal_schedule.{q}", value)
+
+    states = doc.get("states") or []
+    if not states:
+        err(name, "no state records")
+    seen = set()
+    for s in states:
+        code = s.get("code", "?")
+        where = f"{name} [{code}]"
+        if code in seen:
+            err(where, "duplicate state code")
+        seen.add(code)
+        if not s.get("source_urls"):
+            err(where, "no source_urls — a row without the agency page it came from is not usable")
+        check_iso_date(f"{where} verified_on", s.get("verified_on", ""))
+        if s.get("state_income_tax"):
+            dates = s.get("due_dates") or {}
+            if sorted(dates) != ["q1", "q2", "q3", "q4"]:
+                err(where, "due_dates must have q1..q4")
+            for q, value in dates.items():
+                check_iso_date(f"{where} due_dates.{q}", value)
+            if not s.get("estimated_tax_form"):
+                err(where, "state has an income tax but no estimated_tax_form")
+            matches = dates == fed_dates
+            if s.get("follows_federal_schedule") is not matches:
+                err(where, "follows_federal_schedule disagrees with due_dates")
+            split = s.get("installment_split_pct")
+            if split and sum(split) != 100:
+                err(where, f"installment_split_pct sums to {sum(split)}, not 100")
+        else:
+            if s.get("due_dates") or s.get("estimated_tax_form"):
+                err(where, "no state income tax, so it must not carry state due dates or a form")
+
+    covered = (doc.get("coverage") or {}).get("covered")
+    if covered != len(states):
+        err(name, f"coverage.covered={covered} but the file holds {len(states)} records")
+
+
 def main() -> int:
     validate_mileage(load("mileage-rates.json"))
     validate_platforms(load("platforms.json"))
     validate_categories(load("deduction-categories.json"))
     validate_thresholds(load("reporting-thresholds.json"))
     validate_states(load("state-estimated-tax.json"))
+    validate_deadlines(load("state-estimated-tax-deadlines.json"))
     federal = load("federal-tax-2026.json")
     validate_federal(federal)
     validate_benchmarks(federal)

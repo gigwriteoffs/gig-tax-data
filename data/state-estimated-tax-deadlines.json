@@ -1,0 +1,352 @@
+{
+  "description": "State estimated-income-tax deadlines, forms and filing thresholds for US gig workers (rideshare and delivery). One record per jurisdiction. The point of this file is that the federal April 15 / June 15 / September 15 / January 15 calendar is NOT universal: at least one state (Iowa) uses month-end dates, and thresholds differ by a factor of twenty between states.",
+  "tax_year": 2026,
+  "status": "in progress",
+  "coverage": {
+    "jurisdictions_total": 51,
+    "covered": 11,
+    "rule": "A jurisdiction is added only after its own agency page or form instructions has been read. No row is filled in from memory or from secondary sources."
+  },
+  "federal_schedule": {
+    "q1": "2026-04-15",
+    "q2": "2026-06-15",
+    "q3": "2026-09-15",
+    "q4": "2027-01-15",
+    "threshold": "Expect to owe $1,000 or more after withholding and credits",
+    "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+  },
+  "license": "MIT",
+  "maintainer": "GigWriteOffs (Beavers Digital LLC)",
+  "states": [
+    {
+      "code": "CA",
+      "name": "California",
+      "slug": "california",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/california/",
+      "agency": "Franchise Tax Board (FTB)",
+      "estimated_tax_form": "540-ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        30,
+        40,
+        0,
+        30
+      ],
+      "threshold": "$500 ($250 if married filing separately)",
+      "note": null,
+      "source_urls": [
+        "https://www.ftb.ca.gov/pay/estimated-tax-payments.html",
+        "https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html",
+        "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf",
+        "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+        "https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html"
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "slug": "texas",
+      "state_income_tax": false,
+      "guide_url": "https://gigwriteoffs.com/states/texas/",
+      "agency": "Texas Comptroller of Public Accounts",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax: only the federal estimated payments apply. Other state or local taxes may still reach gig work (see the state page).",
+      "source_urls": [
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.8/CN.8.24-a.htm",
+        "https://comptroller.texas.gov/taxes/publications/98-806.php",
+        "https://comptroller.texas.gov/taxes/franchise/",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "slug": "florida",
+      "state_income_tax": false,
+      "guide_url": "https://gigwriteoffs.com/states/florida/",
+      "agency": "Florida Department of Revenue",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax: only the federal estimated payments apply. Other state or local taxes may still reach gig work (see the state page).",
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Constitution",
+        "https://www.flsenate.gov/Laws/Statutes/2026/627.748",
+        "https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "slug": "new-york",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/new-york/",
+      "agency": "NYS Department of Taxation and Finance",
+      "estimated_tax_form": "IT-2105",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$300 of New York State tax (plus $300 each for NYC and Yonkers)",
+      "note": null,
+      "source_urls": [
+        "https://www.tax.ny.gov/pit/file/tax-tables/2026.htm",
+        "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+        "https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm",
+        "https://www.tax.ny.gov/bus/mctmt/selfemp.htm",
+        "https://www.tax.ny.gov/pit/estimated_tax/who_must_make.htm",
+        "https://www.tax.ny.gov/pit/estimated_tax/estimated_tax_payment_due_dates.htm"
+      ],
+      "verified_on": "2026-12-17"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "slug": "illinois",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/illinois/",
+      "agency": "Illinois Department of Revenue (IDOR)",
+      "estimated_tax_form": "IL-1040-ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "more than $1,000 of Illinois tax after withholding and credits",
+      "note": null,
+      "source_urls": [
+        "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-es.pdf",
+        "https://tax.illinois.gov/questionsandanswers/answer.851.html",
+        "https://tax.illinois.gov/research/publications/bulletins/fy-2026-15.html",
+        "https://tax.illinois.gov/research/publications/pubs/illinois-estimated-payments-requirements-for-individuals-and-businesses.html",
+        "https://tax.illinois.gov/programs/electronicservices/1099w2.html",
+        "https://www.ilga.gov/legislation/ilcs/documents/003500050K703A.htm",
+        "https://www.ilga.gov/documents/legislation/ilcon/ilconstitution.htm"
+      ],
+      "verified_on": "2026-12-17"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "slug": "georgia",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/georgia/",
+      "agency": "Georgia Department of Revenue (DOR)",
+      "estimated_tax_form": "500-ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "gross income above exemptions + deductions + $1,000 not subject to withholding",
+      "note": null,
+      "source_urls": [
+        "https://dor.georgia.gov/taxes/important-tax-updates",
+        "https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download",
+        "https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download",
+        "https://law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27/",
+        "https://law.justia.com/codes/georgia/title-48/chapter-7/article-5/section-48-7-114/",
+        "https://dor.georgia.gov/document/document/2026-500-es-estimated-tax-individuals-and-fiduciaries/download",
+        "https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-dec-31-2024"
+      ],
+      "verified_on": "2026-12-17"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "slug": "new-jersey",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/new-jersey/",
+      "agency": "New Jersey Division of Taxation",
+      "estimated_tax_form": "NJ-1040-ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "more than $400 of New Jersey tax expected after withholdings and credits",
+      "note": null,
+      "source_urls": [
+        "https://www.nj.gov/treasury/taxation/njit20.shtml",
+        "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
+        "https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf",
+        "https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git8.pdf",
+        "https://www.nj.gov/treasury/taxation/esti.shtml",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-18"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "slug": "pennsylvania",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/pennsylvania/",
+      "agency": "Pennsylvania Department of Revenue",
+      "estimated_tax_form": "PA-40ES (I)",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "more than $9,500 of PA income not subject to withholding (about $292 of tax)",
+      "note": null,
+      "source_urls": [
+        "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html",
+        "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/income-subject-withholding-estimated-payments-penalties-interest-other-additions.html",
+        "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/net-income-loss-from-the-operation-of-a-business,-profession-or-farm.html",
+        "https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/",
+        "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/net-profits-tax/",
+        "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/business-income-receipts-tax-birt/",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-18"
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "slug": "washington",
+      "state_income_tax": false,
+      "guide_url": "https://gigwriteoffs.com/states/washington/",
+      "agency": "Washington Department of Revenue (DOR)",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax: only the federal estimated payments apply. Other state or local taxes may still reach gig work (see the state page).",
+      "source_urls": [
+        "https://dor.wa.gov/taxes-rates/income-tax",
+        "https://app.leg.wa.gov/billsummary/?BillNumber=6346&Year=2025&Initiative=false",
+        "https://dor.wa.gov/file-pay-taxes/before-i-file/tax-classifications-common-business-activities",
+        "https://dor.wa.gov/taxes-rates/other-taxes/public-utility-tax",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=82.16.010",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=82.16.040",
+        "https://dor.wa.gov/open-business/apply-business-license",
+        "https://paidleave.wa.gov/tnc/",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-21"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "slug": "arizona",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/arizona/",
+      "agency": "Arizona Department of Revenue (ADOR)",
+      "estimated_tax_form": "140ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "Arizona gross income (your federal AGI) above $75,000 — $150,000 joint — in both 2025 and 2026",
+      "note": null,
+      "source_urls": [
+        "https://azdor.gov/individuals/individual-estimated-tax-payments",
+        "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140ESBooklet.pdf",
+        "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140Booklet.pdf",
+        "https://www.azleg.gov/ars/43/01041.htm",
+        "https://www.azleg.gov/ars/43/01711.htm",
+        "https://azdor.gov/individuals/small-business-income-and-surcharge-guidance",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-21"
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "slug": "iowa",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Iowa Department of Revenue",
+      "estimated_tax_form": "IA 1040ES",
+      "follows_federal_schedule": false,
+      "due_dates": {
+        "q1": "2026-04-30",
+        "q2": "2026-06-30",
+        "q3": "2026-09-30",
+        "q4": "2027-01-31"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$1,000 or more of tax on income not subject to withholding, for tax years beginning on or after January 1, 2026 (it was $200 before)",
+      "note": "Iowa is the clearest example of why the federal calendar cannot be assumed: every one of its four installments is due at the end of the month, not on the 15th, and the filing threshold rose fivefold starting with tax year 2026. Safe harbour: payments at least equal to the prior year liability (12-month year), or at least 90% of the current year tax; taxpayers with prior-year federal AGI above $150,000 ($75,000 if married filing separately) may have to pay more than 100% of the prior year - see the IA 1040ES instructions for the percentage.",
+      "source_urls": [
+        "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/estimated-income-tax-payments"
+      ],
+      "verified_on": "2026-12-24"
+    }
+  ]
+}
