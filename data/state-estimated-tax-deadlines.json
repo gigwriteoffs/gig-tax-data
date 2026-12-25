@@ -353,7 +353,7 @@
       "name": "Ohio",
       "slug": "ohio",
       "state_income_tax": true,
-      "guide_url": null,
+      "guide_url": "https://gigwriteoffs.com/states/ohio/",
       "agency": "Ohio Department of Taxation",
       "estimated_tax_form": "OUPC (Ohio Universal Payment Coupon)",
       "follows_federal_schedule": true,

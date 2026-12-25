@@ -60,7 +60,7 @@ income figure to make it match your bank deposits.
 | [`data/deduction-categories.json`](data/deduction-categories.json) | 18 expense categories with the Schedule C line they belong on, the condition that decides whether they qualify, and the ones that are **not** deductible. |
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
-| [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 10 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
+| [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 11 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
 | [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. 20 of 51 so far — see below. |
 | [`data/federal-tax-2026.json`](data/federal-tax-2026.json) | The federal side of the same calculation: self-employment tax rates and wage base, 2026 standard deduction, all three rate schedules, and the section 199A rules as amended for 2026. |
 | [`data/benchmarks-2026.csv`](data/benchmarks-2026.csv) | 192 worked scenarios: 8 income levels x 8 mileage levels x 3 filing statuses, with every intermediate figure. Generated from the file above and re-checked row by row in CI. |
@@ -143,6 +143,33 @@ to the month entirely. Hence `monthly_exemption_is_a_cliff: true`.
 Washington also has a future income tax on the books: Senate Bill 6346 (2026) imposes 9.9%
 from January 1, 2028 on adjusted gross income over $1 million, first returns due in 2029.
 That is in `future_income_tax`, not in `rate_max_pct`, because it is not the 2026 rate.
+
+### The state bill can be zero while the city bill is not (Ohio)
+
+Ohio is the opposite of the Washington case above. Its **Business Income Deduction** makes the
+first **$250,000** of business income ($125,000 married filing separately) 100% deductible and
+taxes only the excess, at a flat **3%** — and the department's own FAQ confirms that a sole
+proprietorship counts as business income. So a driver with a Schedule C profit and no other income
+owes **$0 of Ohio state income tax**, which is why the bracket table on the Ohio entry applies to
+nonbusiness income only.
+
+What is easy to get wrong is what follows. Two local taxes sit under the state one and neither
+honours that deduction, so they are recorded in a `local_taxes` array:
+
+- **Municipal income tax.** R.C. 718.01(D)(1) defines "net profit" for an individual as the net
+  profit required to be reported on Schedule C, E or F. That is the driving profit itself. R.C.
+  718.04 caps the rate at **1% without a vote of the municipality's electors**, with pre-March 23,
+  2015 ordinances grandfathered above it.
+- **School district income tax**, paid on the same OUPC coupon as the state tax but with its own
+  separate "more than $500" estimated-payment test. Whether it reaches a driver depends on the base
+  the district chose: R.C. 5748.01 defines the earned-income base to include net earnings from
+  self-employment under IRC 1402(a), to the extent included in modified adjusted gross income.
+
+One more detail for anyone computing Ohio tax from the brackets: the state's published table is not
+continuous. It reads 0% to $26,050, then **$342.00 plus 2.750%**, then **$2,394.32 plus 3.125%** —
+and $2,394.32 is $18.69 more than carrying the lower rate up to $100,000. Those base amounts are in
+`base_tax_usd`, the record sets `bracket_table_is_discontinuous: true`, and CI now refuses a record
+that carries base amounts without that flag.
 
 ### When the state has not published its own 2026 number
 

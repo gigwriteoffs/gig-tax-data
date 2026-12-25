@@ -1,9 +1,9 @@
 {
   "description": "State-level rules that decide what a US gig worker owes beyond the federal return: individual income tax rates, what the state subtracts before applying them, which federal deductions the state refuses to copy, and the estimated-payment form, threshold and installment split for each state.",
   "tax_year": 2026,
-  "last_verified": "2026-12-21",
+  "last_verified": "2026-12-25",
   "important": "Two things drive the real difference between states. First, the base: a state that starts from federal adjusted gross income inherits the self-employment-tax deduction and the standard deduction, while a state that starts from Schedule C net profit does not. Second, conformity: most states do not copy the 20% qualified business income deduction. The top headline rate is almost never the rate a working driver pays. Third: a state without an income tax is not always a state without a tax on driving - Washington classifies ride share and delivery drivers under a gross-receipts public utility tax.",
-  "coverage": "Ten states verified so far against the state agencies cited in each entry. Not a complete list of US states.",
+  "coverage": "Eleven states verified so far against the state agencies cited in each entry. Not a complete list of US states.",
   "methodology": "Each entry was read from the state revenue agency primary sources linked in its sources array, not from secondary reporting. The same worked example is published for every state at https://gigwriteoffs.com/states/ so the numbers can be compared.",
   "worked_example": {
     "note": "Single filer, no other income, published on every state page for comparability.",
@@ -140,23 +140,23 @@
       ],
       "sources": [
         {
-          "title": "FTB — Estimated tax payments",
+          "title": "FTB \u2014 Estimated tax payments",
           "url": "https://www.ftb.ca.gov/pay/estimated-tax-payments.html"
         },
         {
-          "title": "FTB — 2026 Instructions for Form 540-ES",
+          "title": "FTB \u2014 2026 Instructions for Form 540-ES",
           "url": "https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html"
         },
         {
-          "title": "FTB — 2026 California Tax Rate Schedules (PDF)",
+          "title": "FTB \u2014 2026 California Tax Rate Schedules (PDF)",
           "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
         },
         {
-          "title": "FTB Tax News, October 2026 — 2026 indexing",
+          "title": "FTB Tax News, October 2026 \u2014 2026 indexing",
           "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html"
         },
         {
-          "title": "FTB — Summary of Federal Income Tax Changes (IRC §199A conformity)",
+          "title": "FTB \u2014 Summary of Federal Income Tax Changes (IRC \u00a7199A conformity)",
           "url": "https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html"
         }
       ]
@@ -191,19 +191,19 @@
       ],
       "sources": [
         {
-          "title": "Texas Constitution, Art. VIII, Sec. 24-a — Individual income tax prohibited",
+          "title": "Texas Constitution, Art. VIII, Sec. 24-a \u2014 Individual income tax prohibited",
           "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.8/CN.8.24-a.htm"
         },
         {
-          "title": "Texas Comptroller — Franchise Tax Overview (98-806)",
+          "title": "Texas Comptroller \u2014 Franchise Tax Overview (98-806)",
           "url": "https://comptroller.texas.gov/taxes/publications/98-806.php"
         },
         {
-          "title": "Texas Comptroller — Franchise tax rates and thresholds",
+          "title": "Texas Comptroller \u2014 Franchise tax rates and thresholds",
           "url": "https://comptroller.texas.gov/taxes/franchise/"
         },
         {
-          "title": "IRS — Estimated taxes",
+          "title": "IRS \u2014 Estimated taxes",
           "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
         }
       ]
@@ -242,15 +242,15 @@
           "url": "https://www.flsenate.gov/Laws/Constitution"
         },
         {
-          "title": "Fla. Stat. §627.748 — Transportation network companies (local preemption)",
+          "title": "Fla. Stat. \u00a7627.748 \u2014 Transportation network companies (local preemption)",
           "url": "https://www.flsenate.gov/Laws/Statutes/2026/627.748"
         },
         {
-          "title": "Florida Dept. of Revenue — Corporate income tax",
+          "title": "Florida Dept. of Revenue \u2014 Corporate income tax",
           "url": "https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx"
         },
         {
-          "title": "IRS — Estimated taxes",
+          "title": "IRS \u2014 Estimated taxes",
           "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
         }
       ]
@@ -375,27 +375,27 @@
       ],
       "sources": [
         {
-          "title": "NYS Tax Dept. — 2026 tax rates and tables",
+          "title": "NYS Tax Dept. \u2014 2026 tax rates and tables",
           "url": "https://www.tax.ny.gov/pit/file/tax-tables/2026.htm"
         },
         {
-          "title": "NYS Tax Dept. — Form IT-201-I (2026): rate schedules, standard deduction, household credit",
+          "title": "NYS Tax Dept. \u2014 Form IT-201-I (2026): rate schedules, standard deduction, household credit",
           "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm"
         },
         {
-          "title": "NYS Tax Dept. — New York City, Yonkers, and MCTMT (threshold $50,000 → $150,000)",
+          "title": "NYS Tax Dept. \u2014 New York City, Yonkers, and MCTMT (threshold $50,000 \u2192 $150,000)",
           "url": "https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm"
         },
         {
-          "title": "NYS Tax Dept. — MCTMT: net earnings from self-employment and zones",
+          "title": "NYS Tax Dept. \u2014 MCTMT: net earnings from self-employment and zones",
           "url": "https://www.tax.ny.gov/bus/mctmt/selfemp.htm"
         },
         {
-          "title": "NYS Tax Dept. — Who must make estimated tax payments?",
+          "title": "NYS Tax Dept. \u2014 Who must make estimated tax payments?",
           "url": "https://www.tax.ny.gov/pit/estimated_tax/who_must_make.htm"
         },
         {
-          "title": "NYS Tax Dept. — Estimated tax payment due dates",
+          "title": "NYS Tax Dept. \u2014 Estimated tax payment due dates",
           "url": "https://www.tax.ny.gov/pit/estimated_tax/estimated_tax_payment_due_dates.htm"
         }
       ]
@@ -456,27 +456,27 @@
       ],
       "sources": [
         {
-          "title": "IDOR — 2026 Form IL-1040-ES instructions (PDF)",
+          "title": "IDOR \u2014 2026 Form IL-1040-ES instructions (PDF)",
           "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-es.pdf"
         },
         {
-          "title": "IDOR — What is the Illinois personal exemption allowance? ($2,925 for 2026)",
+          "title": "IDOR \u2014 What is the Illinois personal exemption allowance? ($2,925 for 2026)",
           "url": "https://tax.illinois.gov/questionsandanswers/answer.851.html"
         },
         {
-          "title": "IDOR — Informational Bulletin FY 2026-15, What's New for Illinois Income Taxes",
+          "title": "IDOR \u2014 Informational Bulletin FY 2026-15, What's New for Illinois Income Taxes",
           "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-15.html"
         },
         {
-          "title": "IDOR — Pub-105, Estimated Payments Requirements for Individuals and Businesses",
+          "title": "IDOR \u2014 Pub-105, Estimated Payments Requirements for Individuals and Businesses",
           "url": "https://tax.illinois.gov/research/publications/pubs/illinois-estimated-payments-requirements-for-individuals-and-businesses.html"
         },
         {
-          "title": "IDOR — Electronic W-2 and 1099 transmittal: 1099-K filing mandate",
+          "title": "IDOR \u2014 Electronic W-2 and 1099 transmittal: 1099-K filing mandate",
           "url": "https://tax.illinois.gov/programs/electronicservices/1099w2.html"
         },
         {
-          "title": "35 ILCS 5/703A — Information for reportable payment transactions",
+          "title": "35 ILCS 5/703A \u2014 Information for reportable payment transactions",
           "url": "https://www.ilga.gov/legislation/ilcs/documents/003500050K703A.htm"
         },
         {
@@ -541,31 +541,31 @@
       ],
       "sources": [
         {
-          "title": "Georgia DOR — Important Tax Updates: 2026 income tax changes",
+          "title": "Georgia DOR \u2014 Important Tax Updates: 2026 income tax changes",
           "url": "https://dor.georgia.gov/taxes/important-tax-updates"
         },
         {
-          "title": "Georgia DOR — 2026 Employer's Tax Guide (rate, standard deduction, tips/overtime reporting)",
+          "title": "Georgia DOR \u2014 2026 Employer's Tax Guide (rate, standard deduction, tips/overtime reporting)",
           "url": "https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download"
         },
         {
-          "title": "HB 463 (2026) — Georgia Economic Growth and Tax Relief Act of 2026, as passed",
+          "title": "HB 463 (2026) \u2014 Georgia Economic Growth and Tax Relief Act of 2026, as passed",
           "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download"
         },
         {
-          "title": "O.C.G.A. §48-7-27 — Computation of taxable net income (cash tips, para. (a)(17))",
+          "title": "O.C.G.A. \u00a748-7-27 \u2014 Computation of taxable net income (cash tips, para. (a)(17))",
           "url": "https://law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27/"
         },
         {
-          "title": "O.C.G.A. §48-7-114 — Estimated income tax due from individuals",
+          "title": "O.C.G.A. \u00a748-7-114 \u2014 Estimated income tax due from individuals",
           "url": "https://law.justia.com/codes/georgia/title-48/chapter-7/article-5/section-48-7-114/"
         },
         {
-          "title": "Georgia DOR — Form 500-ES instructions (PDF)",
+          "title": "Georgia DOR \u2014 Form 500-ES instructions (PDF)",
           "url": "https://dor.georgia.gov/document/document/2026-500-es-estimated-tax-individuals-and-fiduciaries/download"
         },
         {
-          "title": "IRS — Occupations that customarily and regularly received tips (TTOC list)",
+          "title": "IRS \u2014 Occupations that customarily and regularly received tips (TTOC list)",
           "url": "https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-dec-31-2024"
         }
       ]
@@ -678,27 +678,27 @@
       ],
       "sources": [
         {
-          "title": "NJ Division of Taxation — Estimated payments, interest on underpayment",
+          "title": "NJ Division of Taxation \u2014 Estimated payments, interest on underpayment",
           "url": "https://www.nj.gov/treasury/taxation/njit20.shtml"
         },
         {
-          "title": "NJ Division of Taxation — 2026 Form NJ-1040 instructions (rate schedules p. 63, exemptions, loss rules, GIT-DEP)",
+          "title": "NJ Division of Taxation \u2014 2026 Form NJ-1040 instructions (rate schedules p. 63, exemptions, loss rules, GIT-DEP)",
           "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf"
         },
         {
-          "title": "NJ Division of Taxation — Form NJ-1040-ES instructions ($400 threshold, four equal installments)",
+          "title": "NJ Division of Taxation \u2014 Form NJ-1040-ES instructions ($400 threshold, four equal installments)",
           "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf"
         },
         {
-          "title": "NJ Division of Taxation — GIT-8, Estimating Income Taxes",
+          "title": "NJ Division of Taxation \u2014 GIT-8, Estimating Income Taxes",
           "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git8.pdf"
         },
         {
-          "title": "NJ Division of Taxation — Estimated tax for taxpayers earning over $150,000",
+          "title": "NJ Division of Taxation \u2014 Estimated tax for taxpayers earning over $150,000",
           "url": "https://www.nj.gov/treasury/taxation/esti.shtml"
         },
         {
-          "title": "IRS — Estimated taxes",
+          "title": "IRS \u2014 Estimated taxes",
           "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
         }
       ]
@@ -759,31 +759,31 @@
       ],
       "sources": [
         {
-          "title": "PA Department of Revenue — Personal Income Tax (3.07%, eight classes of income, no standard deduction)",
+          "title": "PA Department of Revenue \u2014 Personal Income Tax (3.07%, eight classes of income, no standard deduction)",
           "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html"
         },
         {
-          "title": "PA PIT Guide — Income subject to withholding; estimated payments ($9,500 / $292 threshold, annualized method)",
+          "title": "PA PIT Guide \u2014 Income subject to withholding; estimated payments ($9,500 / $292 threshold, annualized method)",
           "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/income-subject-withholding-estimated-payments-penalties-interest-other-additions.html"
         },
         {
-          "title": "PA PIT Guide — Net income (loss) from the operation of a business (bonus depreciation not allowed; IRC §179)",
+          "title": "PA PIT Guide \u2014 Net income (loss) from the operation of a business (bonus depreciation not allowed; IRC \u00a7179)",
           "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/net-income-loss-from-the-operation-of-a-business,-profession-or-farm.html"
         },
         {
-          "title": "PA DCED — Act 32 local income tax, Local Services Tax FAQs (net profits, $12,000 LST exemption)",
+          "title": "PA DCED \u2014 Act 32 local income tax, Local Services Tax FAQs (net profits, $12,000 LST exemption)",
           "url": "https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/"
         },
         {
-          "title": "City of Philadelphia — Net Profits Tax (rates, two estimated payments, loss-year filing)",
+          "title": "City of Philadelphia \u2014 Net Profits Tax (rates, two estimated payments, loss-year filing)",
           "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/net-profits-tax/"
         },
         {
-          "title": "City of Philadelphia — Business Income & Receipts Tax (1.410 mills, 5.71%, $100,000 exemption removed from TY2025)",
+          "title": "City of Philadelphia \u2014 Business Income & Receipts Tax (1.410 mills, 5.71%, $100,000 exemption removed from TY2025)",
           "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/business-income-receipts-tax-birt/"
         },
         {
-          "title": "IRS — Estimated taxes",
+          "title": "IRS \u2014 Estimated taxes",
           "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
         }
       ]
@@ -960,6 +960,142 @@
           "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
         }
       ]
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "slug": "ohio",
+      "income_tax": "graduated",
+      "guide_url": "https://gigwriteoffs.com/states/ohio/",
+      "agency": "Ohio Department of Taxation",
+      "rate_min_pct": 0.0,
+      "rate_max_pct": 3.125,
+      "brackets_single": [
+        {
+          "over_usd": 0,
+          "rate_pct": 0.0
+        },
+        {
+          "over_usd": 26050,
+          "rate_pct": 2.75,
+          "base_tax_usd": 342.0
+        },
+        {
+          "over_usd": 100000,
+          "rate_pct": 3.125,
+          "base_tax_usd": 2394.32
+        }
+      ],
+      "brackets_joint": [
+        {
+          "over_usd": 0,
+          "rate_pct": 0.0
+        },
+        {
+          "over_usd": 26050,
+          "rate_pct": 2.75,
+          "base_tax_usd": 342.0
+        },
+        {
+          "over_usd": 100000,
+          "rate_pct": 3.125,
+          "base_tax_usd": 2394.32
+        }
+      ],
+      "bracket_table_is_discontinuous": true,
+      "subtraction": {
+        "type": "personal_exemption",
+        "single_usd": 1900,
+        "joint_usd": 3800,
+        "head_of_household_usd": 1900,
+        "per_exemption": true,
+        "note": "The 2026 IT 1040 ES worksheet multiplies the number of exemptions by $1,900 (line 4) and drops it to zero once line 3 reaches $500,000. R.C. 5747.025 actually sets three statutory tiers by modified adjusted gross income - $2,350 at or below $40,000, $2,100 between $40,000 and $80,000, $1,850 above $80,000, each indexed annually - so the worksheet figure is the top-income tier and a low-income driver's exemption on the annual return is larger."
+      },
+      "business_income_deduction": {
+        "deductible_usd": 250000,
+        "deductible_usd_married_filing_separately": 125000,
+        "rate_on_excess_pct": 3.0,
+        "note": "Ohio deducts the first $250,000 of business income ($125,000 married filing separately) in full and taxes the excess at a flat 3%, separately from the bracket table, which applies only to nonbusiness income. A sole proprietor's Schedule C profit is business income, so a driver with no other income usually owes $0 of Ohio income tax. This deduction does not exist at the municipal or school district level."
+      },
+      "starts_from": "federal_agi",
+      "conforms_federal_qbi_199a": false,
+      "estimated_tax_form": "IT 1040 ES worksheet + OUPC",
+      "estimated_payment_threshold": "More than $500 of estimated Ohio tax liability (total tax minus credits) after Ohio withholding; the school district income tax has its own separate $500 test",
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "safe_harbor": "The lesser of the prior year's Ohio liability or 90% of the current year's, per lines 9-11 of the 2026 IT 1040 ES worksheet",
+      "underpayment_penalty": "Interest penalty computed on form IT/SD 2210 (R.C. 5747.09)",
+      "local_taxes": [
+        {
+          "kind": "municipal_income_tax",
+          "base": "schedule_c_net_profit",
+          "rate_cap_pct_without_vote": 1.0,
+          "note": "R.C. 718.01(D)(1) defines 'net profit' for an individual as the net profit required to be reported on Schedule C, E or F less any net operating loss carryforward. R.C. 718.04 caps the rate at 1% without approval by a majority of the municipality's electors; municipalities already above 1% on or before March 23, 2015 may keep the rate in their original ordinance. Many cities collect through RITA or CCA and require their own return and their own quarterly payments."
+        },
+        {
+          "kind": "school_district_income_tax",
+          "base": "traditional_or_earned_income_depending_on_district",
+          "note": "Paid on the same OUPC coupon as the state tax but with its own 'more than $500' estimated-payment test (2026 SD 100 ES instructions). A traditional-base district starts from modified adjusted gross income less exemptions; an earned-income-base district uses 'earned income', which R.C. 5748.01 defines to include net earnings from self-employment as defined in IRC 1402(a) to the extent included in modified adjusted gross income. Rates and bases are per district - see the SD 100 ES district list."
+        }
+      ],
+      "note": "Ohio is the state in this file where the state-level answer for a gig driver is usually $0, and where the real bill is local. Do not read 'no state tax owed' as 'no income tax on driving': the municipal tax is levied on the same Schedule C net profit with no $250,000 deduction.",
+      "due_dates_2026": [
+        {
+          "period": "Q1",
+          "due": "2026-04-15"
+        },
+        {
+          "period": "Q2",
+          "due": "2026-06-15"
+        },
+        {
+          "period": "Q3",
+          "due": "2026-09-15"
+        },
+        {
+          "period": "Q4",
+          "due": "2027-01-15"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ohio Dept. of Taxation - Estimated Payments (more than $500 test, 2026 dates, R.C. 5747.09)",
+          "url": "https://tax.ohio.gov/individual/resources/estimated-payments"
+        },
+        {
+          "title": "Ohio Dept. of Taxation - 2026 Ohio Estimated Income Tax Instructions and Worksheet, Form IT 1040 ES (bracket table, $1,900 exemption line, 3% on business income)",
+          "url": "https://dam.assets.ohio.gov/image/upload/v1735926006/tax.ohio.gov/forms/ohio_individual/individual/2026/ites-instructions-fi.pdf"
+        },
+        {
+          "title": "Ohio Dept. of Taxation FAQ - Business Income and the Business Income Deduction ($250,000 / $125,000, flat 3% on the excess, sole proprietorship included)",
+          "url": "https://tax.ohio.gov/help-center/faqs/income-business-income-and-the-business-income-deduction"
+        },
+        {
+          "title": "Ohio Dept. of Taxation - 2026 School District Estimated Income Tax Instructions, Form SD 100 ES (separate $500 test, district list and bases)",
+          "url": "https://dam.assets.ohio.gov/image/upload/v1735926149/tax.ohio.gov/forms/school_district_income/2026/sd100es-instructions-fi.pdf"
+        },
+        {
+          "title": "R.C. 5748.01 - School district income tax bases (earned income includes IRC 1402(a) net earnings from self-employment)",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5748.01"
+        },
+        {
+          "title": "R.C. 5747.025 - Personal exemptions, three tiers by modified adjusted gross income",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.025"
+        },
+        {
+          "title": "R.C. 718.01 - Municipal income tax: 'net profit' for an individual is the Schedule C profit",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-718.01"
+        },
+        {
+          "title": "R.C. 718.04 - Municipal rate above 1% requires approval by the electors",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-718.04"
+        }
+      ],
+      "verified_on": "2026-12-25"
     }
   ]
 }

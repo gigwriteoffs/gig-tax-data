@@ -234,6 +234,14 @@ def validate_states(doc: dict) -> None:
         if sub.get("type") not in {"none", "standard_deduction", "personal_exemption"}:
             err(where, f"unexpected subtraction.type {sub.get('type')!r}")
 
+        for key in ("brackets_single", "brackets_joint"):
+            rows = s.get(key) or []
+            tops = [r.get("over_usd") for r in rows]
+            if tops != sorted(tops):
+                err(f"{where}.{key}", "brackets must be listed in ascending order of over_usd")
+            if any("base_tax_usd" in r for r in rows) and not s.get("bracket_table_is_discontinuous"):
+                err(f"{where}.{key}", "a bracket carries base_tax_usd, so the record must set bracket_table_is_discontinuous - consumers that sum rates will be wrong otherwise")
+
         split = s.get("installment_split_pct") or []
         if len(split) != 4 or sum(split) != 100:
             err(where, f"installment_split_pct must be four percentages summing to 100, got {split!r}")
