@@ -1,10 +1,10 @@
 {
-  "description": "State estimated-income-tax deadlines, forms and filing thresholds for US gig workers (rideshare and delivery). One record per jurisdiction. The point of this file is that the federal April 15 / June 15 / September 15 / January 15 calendar is NOT universal: at least one state (Iowa) uses month-end dates, and thresholds differ by a factor of twenty between states.",
+  "description": "State estimated-income-tax deadlines, forms and filing thresholds for US gig workers (rideshare and delivery). One record per jurisdiction. The point of this file is that the federal April 15 / June 15 / September 15 / January 15 calendar is NOT universal: Virginia's first installment is due May 1 and every Iowa installment falls at the end of a month, and the filing thresholds differ by a factor of ten between states - $100 in Missouri against $1,000 federally.",
   "tax_year": 2026,
   "status": "in progress",
   "coverage": {
     "jurisdictions_total": 51,
-    "covered": 11,
+    "covered": 20,
     "rule": "A jurisdiction is added only after its own agency page or form instructions has been read. No row is filled in from memory or from secondary sources."
   },
   "federal_schedule": {
@@ -307,7 +307,7 @@
         25,
         25
       ],
-      "threshold": "Arizona gross income (your federal AGI) above $75,000 — $150,000 joint — in both 2025 and 2026",
+      "threshold": "Arizona gross income (your federal AGI) above $75,000 \u2014 $150,000 joint \u2014 in both 2025 and 2026",
       "note": null,
       "source_urls": [
         "https://azdor.gov/individuals/individual-estimated-tax-payments",
@@ -347,6 +347,252 @@
         "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/estimated-income-tax-payments"
       ],
       "verified_on": "2026-12-24"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "slug": "ohio",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Ohio Department of Taxation",
+      "estimated_tax_form": "OUPC (Ohio Universal Payment Coupon)",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "More than $500 of Ohio tax liability (total tax minus credits) after Ohio withholding",
+      "note": "The same OUPC coupon is used for Ohio income tax and for school district income tax, which many Ohio school districts levy on top of the state tax. A driver living in such a district owes both, on the same four dates. Underpayment interest is computed on form IT/SD 2210 (R.C. 5747.09).",
+      "source_urls": [
+        "https://tax.ohio.gov/individual/resources/estimated-payments"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "slug": "north-carolina",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "North Carolina Department of Revenue",
+      "estimated_tax_form": "NC-40",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$1,000 or more of tax due after North Carolina withholding and credits, regardless of how much of your income is not subject to withholding",
+      "note": "North Carolina spells out that the threshold applies regardless of how much untaxed income you have. The January 15 payment can be skipped if you file the return and pay the entire balance by January 31. Underpayment interest is computed on form D-422 and does not apply if you had no tax liability for the previous year.",
+      "source_urls": [
+        "https://www.ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "slug": "virginia",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Virginia Department of Taxation",
+      "estimated_tax_form": "760ES",
+      "follows_federal_schedule": false,
+      "due_dates": {
+        "q1": "2026-05-01",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "More than $1,000 of Virginia income tax liability after withholding and allowable credits",
+      "note": "Virginia is the second jurisdiction in this file (after Iowa) that does not use the federal calendar: the first installment is due MAY 1, not April 15, while the remaining three match the federal dates. Pay at least 90% of the liability during the year; the January 15 payment can be skipped if the return is filed and paid in full by March 1. Electronic payment becomes mandatory for all future income tax payments once any estimated installment exceeds $1,500, any extension payment exceeds $1,500, or total income tax liability for the year exceeds $6,000. The addition to tax is computed on Form 760C.",
+      "source_urls": [
+        "https://www.tax.virginia.gov/individual-estimated-tax-payments"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "slug": "minnesota",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Minnesota Department of Revenue",
+      "estimated_tax_form": "Estimated tax payment voucher (printed from the department's payment system; its estimated-tax page names no numbered individual form)",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$500 or more of Minnesota income tax expected after withholding and refundable credits",
+      "note": "Safe harbour: 90% of the current year's original liability (66.7% for farmers and commercial fishermen), or 100% of the prior year's total liability - 110% if federal adjusted gross income was more than $150,000. A nonresident or part-year resident must have had at least $1 of Minnesota liability to use the prior-year option. The January 15 payment can be skipped if the return is filed and paid in full by January 31.",
+      "source_urls": [
+        "https://www.revenue.state.mn.us/estimated-tax"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "slug": "wisconsin",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Wisconsin Department of Revenue",
+      "estimated_tax_form": "1-ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$500 or more of Wisconsin tax expected after withholding and credits, and withholding below the smallest of 90% of this year's tax, 100% of last year's tax (12-month year), or 90% of this year's annualized tax",
+      "note": "Wisconsin states the threshold and the safe harbour as one combined test rather than two separate rules. Four equal installments on the federal dates; filing the 2026 return by January 31, 2027 and paying the balance counts as the January 15 installment, provided nothing was owed for the September or earlier installment. No estimated tax is required at all if you were a full-year Wisconsin resident in 2025 with no liability for that 12-month year. Interest is computed on Wisconsin Schedule U.",
+      "source_urls": [
+        "https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-inst.pdf"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "slug": "michigan",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Michigan Department of Treasury",
+      "estimated_tax_form": "MI-1040ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$500 or more of Michigan income tax liability after credits and withholding",
+      "note": "Michigan follows the IRS rules for what counts as enough prepayment, but its penalty is its own: 25% for failing to file estimated payments at all, or 10% of the underpaid tax per quarter, computed on form MI-2210. Payments received after a due date are applied to the following quarter rather than the one they were meant for.",
+      "source_urls": [
+        "https://www.michigan.gov/taxes/questions/iit/accordion/estimate/am-i-required-to-make-estimated-tax-payments-1",
+        "https://www.michigan.gov/taxes/questions/iit/accordion/estimate/when-are-the-quarterly-estimated-tax-payments-due-1"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "slug": "missouri",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Missouri Department of Revenue",
+      "estimated_tax_form": "MO-1040ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$100 or more of Missouri estimated tax (Section 143.521.1, RSMo)",
+      "note": "The lowest threshold in this file: $100, ten times lower than the federal $1,000 and twenty-five times lower than Iowa's or Illinois' $1,000. A gig driver with only a few thousand dollars of Missouri profit is already over it. The January 15 voucher can be skipped if you file the return and pay in full by January 31. The addition to tax does not apply if each installment at least matched the prior year's tax (12-month year with a liability) or 90% of the current year's tax.",
+      "source_urls": [
+        "https://dor.mo.gov/forms/MO-1040ES_2026.pdf"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "slug": "oregon",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Oregon Department of Revenue",
+      "estimated_tax_form": "OR-40-V (Publication OR-ESTIMATE)",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$1,000 or more of tax expected after all credits and withholding, before subtracting any prior-year refund applied to this year",
+      "note": "Oregon's wording matters for drivers who rolled a refund forward: the $1,000 test is applied BEFORE that credit is subtracted. Safe harbour is 90% of the current year or 100% of the 2025 return. Separate from the state tax, drivers in the Portland area may also owe the Metro Supportive Housing Services tax (1%) and the Multnomah County Preschool for All tax (1.5% and up), administered by the City of Portland Revenue Division, not by the state - they start only above $125,000 of local taxable income for single filers ($200,000 joint), so most drivers are under them, but they are not covered by Form OR-40-V.",
+      "source_urls": [
+        "https://www.oregon.gov/dor/programs/individuals/Pages/PIT.aspx",
+        "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf",
+        "https://www.portland.gov/revenue/personal-tax"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "slug": "tennessee",
+      "state_income_tax": false,
+      "guide_url": null,
+      "agency": "Tennessee Department of Revenue",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax on earned income: the Hall income tax, which applied only to interest and dividends, is repealed for tax periods beginning on or after January 1, 2021. Only the federal estimated payments apply to gig earnings. Other state or local taxes may still reach the business itself.",
+      "source_urls": [
+        "https://www.tn.gov/revenue/taxes/hall-income-tax.html",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-25"
     }
   ]
 }

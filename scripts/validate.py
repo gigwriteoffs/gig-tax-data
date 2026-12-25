@@ -423,9 +423,13 @@ def validate_deadlines(doc: dict) -> None:
                 check_iso_date(f"{where} due_dates.{q}", value)
             if not s.get("estimated_tax_form"):
                 err(where, "state has an income tax but no estimated_tax_form")
+            if not s.get("threshold"):
+                err(where, "state has an income tax but no threshold — the threshold is the first thing a driver needs")
             matches = dates == fed_dates
             if s.get("follows_federal_schedule") is not matches:
                 err(where, "follows_federal_schedule disagrees with due_dates")
+            if not matches and not s.get("note"):
+                err(where, "dates differ from the federal calendar but nothing explains why — that note is the reason this file exists")
             split = s.get("installment_split_pct")
             if split and sum(split) != 100:
                 err(where, f"installment_split_pct sums to {sum(split)}, not 100")

@@ -61,7 +61,7 @@ income figure to make it match your bank deposits.
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
 | [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 10 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
-| [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. 11 of 51 so far — see below. |
+| [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. 20 of 51 so far — see below. |
 | [`data/federal-tax-2026.json`](data/federal-tax-2026.json) | The federal side of the same calculation: self-employment tax rates and wage base, 2026 standard deduction, all three rate schedules, and the section 199A rules as amended for 2026. |
 | [`data/benchmarks-2026.csv`](data/benchmarks-2026.csv) | 192 worked scenarios: 8 income levels x 8 mileage levels x 3 filing statuses, with every intermediate figure. Generated from the file above and re-checked row by row in CI. |
 
@@ -90,16 +90,34 @@ Almost every calculator, blog post and chatbot answer repeats the four federal d
 says "your state may differ" without saying how. `state-estimated-tax-deadlines.json` is where
 the difference is written down.
 
-The first state in the file that breaks the pattern is **Iowa**: all four installments are due at
-the **end** of the month — April 30, June 30, September 30 and January 31 — and the threshold for
-having to pay at all went from $200 to **$1,000** for tax years beginning on or after
-January 1, 2026. A driver who copies the federal calendar is two weeks early four times a year,
-which is harmless, but a driver who copies an old $200 threshold into a 2026 answer is wrong.
+Two states in the file break the pattern, and they break it in opposite directions.
 
-Thresholds vary far more than dates: New Jersey starts at **$400** of expected state tax,
-New York at **$300**, California at **$500**, Illinois and Iowa at **$1,000**, and Arizona does not
-ask most drivers for estimated payments at all until federal AGI passes **$75,000** in two
-consecutive years. That is a twentyfold spread hidden behind one sentence of boilerplate.
+**Iowa** moves every installment to the **end** of the month — April 30, June 30, September 30 and
+January 31 — and its threshold for having to pay at all went from $200 to **$1,000** for tax years
+beginning on or after January 1, 2026. A driver who copies the federal calendar there is two weeks
+early four times a year, which is harmless; a driver who copies an old $200 threshold into a 2026
+answer is wrong.
+
+**Virginia** moves only the first one, and it moves it *later*: the first 2026 installment is due
+**May 1**, the other three are the federal dates. This is the one that actually costs money in the
+other direction — a Virginia driver who reads "April 15" in a national article and pays on April 15
+is fine, but a tool that prints Virginia's own four dates from the federal template shows the wrong
+first date. Virginia also flips to mandatory electronic payment for everything afterwards once a
+single estimated installment exceeds $1,500.
+
+Thresholds vary far more than dates. **Missouri asks for a declaration of estimated tax at $100**
+(Section 143.521.1, RSMo) — a tenth of the federal $1,000, and low enough that a part-time driver
+with a few thousand dollars of Missouri profit is already over it. Above that: New York **$300**,
+New Jersey **$400**, California, Michigan, Minnesota, Ohio and Wisconsin **$500**, Illinois, Iowa,
+North Carolina, Oregon and Virginia **$1,000**, and Arizona does not ask most drivers for estimated
+payments at all until federal AGI passes **$75,000** in two consecutive years. That is a tenfold
+spread below the federal number and a sevenfold spread above it, hidden behind one sentence of
+boilerplate.
+
+Two more details that only show up in the agency's own text. **Ohio** collects school district
+income tax on the same OUPC coupon as the state tax, so a driver in one of those districts has two
+taxes on one date, not one. **Oregon** applies its $1,000 test *before* you subtract any prior-year
+refund you rolled forward, which is the opposite of how most people read the same sentence.
 
 The file is published while incomplete on purpose. `coverage` states how many of the 51
 jurisdictions are in it, and the rule we hold ourselves to: a row is added only after that
