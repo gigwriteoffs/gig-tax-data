@@ -105,19 +105,53 @@ is fine, but a tool that prints Virginia's own four dates from the federal templ
 first date. Virginia also flips to mandatory electronic payment for everything afterwards once a
 single estimated installment exceeds $1,500.
 
-Thresholds vary far more than dates. **Missouri asks for a declaration of estimated tax at $100**
-(Section 143.521.1, RSMo) — a tenth of the federal $1,000, and low enough that a part-time driver
-with a few thousand dollars of Missouri profit is already over it. Above that: New York **$300**,
-New Jersey **$400**, California, Michigan, Minnesota, Ohio and Wisconsin **$500**, Illinois, Iowa,
-North Carolina, Oregon and Virginia **$1,000**, and Arizona does not ask most drivers for estimated
-payments at all until federal AGI passes **$75,000** in two consecutive years. That is a tenfold
-spread below the federal number and a sevenfold spread above it, hidden behind one sentence of
-boilerplate.
+Thresholds vary far more than dates. **Missouri and South Carolina ask for a declaration of
+estimated tax at $100** (Section 143.521.1, RSMo; SC1040ES instructions) — a tenth of the federal
+$1,000, and low enough that a part-time driver with a few thousand dollars of profit in those states
+is already over it. Above that: New York **$300**, New Jersey **$400**, Alabama, California, Kansas,
+Michigan, Minnesota, Nebraska, Ohio and Wisconsin **$500**, Illinois, Indiana, Iowa, North Carolina,
+Oregon and Virginia **$1,000**, and Arizona does not ask most drivers for estimated payments at all
+until federal AGI passes **$75,000** in two consecutive years. That is a tenfold spread below the
+federal number and a sevenfold spread above it, hidden behind one sentence of boilerplate.
+
+And the threshold is not always measured on the same thing. **Indiana's $1,000** counts state *and*
+county tax together, because Indiana's local income tax is assessed on the same return — so the same
+profit crosses the line sooner in a high-LIT county. **Nebraska's $500** is measured *after* the
+personal exemption credit ($176 per exemption for 2026), not before it.
 
 Two more details that only show up in the agency's own text. **Ohio** collects school district
 income tax on the same OUPC coupon as the state tax, so a driver in one of those districts has two
 taxes on one date, not one. **Oregon** applies its $1,000 test *before* you subtract any prior-year
 refund you rolled forward, which is the opposite of how most people read the same sentence.
+
+### A state can tax income and still have no quarterly calendar at all (Idaho)
+
+Idaho is the row that broke this file's schema, and the reason the schema now has
+`individual_quarterly_requirement`. Idaho taxes income, but it puts no individual on a quarterly
+schedule: Idaho Code [section 63-3036A](https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3036A/),
+the provision that imposes the estimated-tax duty, applies to "any corporation subject to this
+chapter". Form 51, which is literally titled *Estimated Payment of Individual Income Tax*, carries no
+quarterly due dates — it is one voucher, used to pay what a valid filing extension requires (100% of
+last year's tax or 80% of this year's estimate, by April 15; under $50 can be skipped) and to make
+optional prepayments towards next year. There is no extension to pay, so interest runs from April 15.
+
+The practical read for a driver: in Idaho you still owe the four *federal* payments, but the state
+itself wants nothing until you file. A tool that prints four state deadlines for Idaho is inventing
+them. That is why a row like this has `due_dates: null`, `threshold: null` and
+`follows_federal_schedule: false`, and why CI now rejects any row that claims no quarterly
+requirement while still carrying dates, a split or a threshold.
+
+### "No income tax" states still have a definition problem (Nevada)
+
+Nevada's ban is constitutional, not merely legislative — Article 10, Section 1(9): *"No income tax
+shall be levied upon the wages or personal income of natural persons."* The same subsection leaves
+business income taxable, and Nevada's commerce tax reaches further than drivers expect: under NRS
+363C.030(2)(b) a natural person **is** a "business entity" if they file a Schedule C. The relief is
+in the rate section, not the definition — the tax is imposed only on Nevada gross revenue above
+**$4,000,000** (NRS 363C.200), and the Department *may not* require a return from anyone at or below
+that figure. So the answer for a driver is still "you file nothing with Nevada", but the reason is a
+threshold, not an exemption, and that distinction is what gets lost when a chatbot compresses this to
+"Nevada has no taxes".
 
 The file is published while incomplete on purpose. `coverage` states how many of the 51
 jurisdictions are in it, and the rule we hold ourselves to: a row is added only after that

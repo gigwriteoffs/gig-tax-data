@@ -423,7 +423,19 @@ def validate_deadlines(doc: dict) -> None:
         if not s.get("source_urls"):
             err(where, "no source_urls — a row without the agency page it came from is not usable")
         check_iso_date(f"{where} verified_on", s.get("verified_on", ""))
-        if s.get("state_income_tax"):
+        if s.get("state_income_tax") and s.get("individual_quarterly_requirement") is False:
+            # A state can tax income and still put no individual on a quarterly calendar
+            # (Idaho). Such a row must say so instead of inventing four dates, and it has
+            # to carry the statute or the form that proves the absence.
+            if s.get("due_dates") or s.get("installment_split_pct") or s.get("threshold"):
+                err(where, "no individual quarterly requirement, so it must not carry due dates, a split or a threshold")
+            if s.get("follows_federal_schedule") is not False:
+                err(where, "no individual quarterly requirement, so follows_federal_schedule must be false")
+            if not s.get("note"):
+                err(where, "a state that taxes income but sets no quarterly schedule must explain that in note")
+            if not s.get("estimated_tax_form"):
+                err(where, "name the voucher the state does use, so a consumer does not read this as 'no form at all'")
+        elif s.get("state_income_tax"):
             dates = s.get("due_dates") or {}
             if sorted(dates) != ["q1", "q2", "q3", "q4"]:
                 err(where, "due_dates must have q1..q4")

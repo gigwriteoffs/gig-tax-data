@@ -4,7 +4,7 @@
   "status": "in progress",
   "coverage": {
     "jurisdictions_total": 51,
-    "covered": 20,
+    "covered": 28,
     "rule": "A jurisdiction is added only after its own agency page or form instructions has been read. No row is filled in from memory or from secondary sources."
   },
   "federal_schedule": {
@@ -18,6 +18,68 @@
   "license": "MIT",
   "maintainer": "GigWriteOffs (Beavers Digital LLC)",
   "states": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "slug": "alabama",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Alabama Department of Revenue (ALDOR)",
+      "estimated_tax_form": "40ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "Alabama income tax after credits and withholding expected to exceed $500",
+      "note": "Alabama is one of the few states that lets an individual deduct federal income tax liability on the state return (Form 40, line 12), so the state base is smaller than the federal one. Rates are 2% / 4% / 5%, and the 5% bracket starts at only $3,000 of taxable income ($6,000 married filing jointly), which means a driver's whole profit is effectively taxed at 5%. Safe harbour: withholding plus credits of at least 90% of this year's tax or 100% of last year's (a full 12-month year).",
+      "source_urls": [
+        "https://www.revenue.alabama.gov/individual-corporate/individual-income-tax/"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "slug": "arizona",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/arizona/",
+      "agency": "Arizona Department of Revenue (ADOR)",
+      "estimated_tax_form": "140ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "Arizona gross income (your federal AGI) above $75,000 — $150,000 joint — in both 2025 and 2026",
+      "note": null,
+      "source_urls": [
+        "https://azdor.gov/individuals/individual-estimated-tax-payments",
+        "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140ESBooklet.pdf",
+        "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140Booklet.pdf",
+        "https://www.azleg.gov/ars/43/01041.htm",
+        "https://www.azleg.gov/ars/43/01711.htm",
+        "https://azdor.gov/individuals/small-business-income-and-surcharge-guidance",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-21"
+    },
     {
       "code": "CA",
       "name": "California",
@@ -51,27 +113,6 @@
       "verified_on": "2026-12-16"
     },
     {
-      "code": "TX",
-      "name": "Texas",
-      "slug": "texas",
-      "state_income_tax": false,
-      "guide_url": "https://gigwriteoffs.com/states/texas/",
-      "agency": "Texas Comptroller of Public Accounts",
-      "estimated_tax_form": null,
-      "follows_federal_schedule": null,
-      "due_dates": null,
-      "installment_split_pct": null,
-      "threshold": null,
-      "note": "No state individual income tax: only the federal estimated payments apply. Other state or local taxes may still reach gig work (see the state page).",
-      "source_urls": [
-        "https://tcss.legis.texas.gov/resources/CN/htm/CN.8/CN.8.24-a.htm",
-        "https://comptroller.texas.gov/taxes/publications/98-806.php",
-        "https://comptroller.texas.gov/taxes/franchise/",
-        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
-      ],
-      "verified_on": "2026-12-16"
-    },
-    {
       "code": "FL",
       "name": "Florida",
       "slug": "florida",
@@ -91,73 +132,6 @@
         "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
       ],
       "verified_on": "2026-12-16"
-    },
-    {
-      "code": "NY",
-      "name": "New York",
-      "slug": "new-york",
-      "state_income_tax": true,
-      "guide_url": "https://gigwriteoffs.com/states/new-york/",
-      "agency": "NYS Department of Taxation and Finance",
-      "estimated_tax_form": "IT-2105",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "$300 of New York State tax (plus $300 each for NYC and Yonkers)",
-      "note": null,
-      "source_urls": [
-        "https://www.tax.ny.gov/pit/file/tax-tables/2026.htm",
-        "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
-        "https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm",
-        "https://www.tax.ny.gov/bus/mctmt/selfemp.htm",
-        "https://www.tax.ny.gov/pit/estimated_tax/who_must_make.htm",
-        "https://www.tax.ny.gov/pit/estimated_tax/estimated_tax_payment_due_dates.htm"
-      ],
-      "verified_on": "2026-12-17"
-    },
-    {
-      "code": "IL",
-      "name": "Illinois",
-      "slug": "illinois",
-      "state_income_tax": true,
-      "guide_url": "https://gigwriteoffs.com/states/illinois/",
-      "agency": "Illinois Department of Revenue (IDOR)",
-      "estimated_tax_form": "IL-1040-ES",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "more than $1,000 of Illinois tax after withholding and credits",
-      "note": null,
-      "source_urls": [
-        "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-es.pdf",
-        "https://tax.illinois.gov/questionsandanswers/answer.851.html",
-        "https://tax.illinois.gov/research/publications/bulletins/fy-2026-15.html",
-        "https://tax.illinois.gov/research/publications/pubs/illinois-estimated-payments-requirements-for-individuals-and-businesses.html",
-        "https://tax.illinois.gov/programs/electronicservices/1099w2.html",
-        "https://www.ilga.gov/legislation/ilcs/documents/003500050K703A.htm",
-        "https://www.ilga.gov/documents/legislation/ilcon/ilconstitution.htm"
-      ],
-      "verified_on": "2026-12-17"
     },
     {
       "code": "GA",
@@ -194,6 +168,288 @@
       "verified_on": "2026-12-17"
     },
     {
+      "code": "IA",
+      "name": "Iowa",
+      "slug": "iowa",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Iowa Department of Revenue",
+      "estimated_tax_form": "IA 1040ES",
+      "follows_federal_schedule": false,
+      "due_dates": {
+        "q1": "2026-04-30",
+        "q2": "2026-06-30",
+        "q3": "2026-09-30",
+        "q4": "2027-01-31"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$1,000 or more of tax on income not subject to withholding, for tax years beginning on or after January 1, 2026 (it was $200 before)",
+      "note": "Iowa is the clearest example of why the federal calendar cannot be assumed: every one of its four installments is due at the end of the month, not on the 15th, and the filing threshold rose fivefold starting with tax year 2026. Safe harbour: payments at least equal to the prior year liability (12-month year), or at least 90% of the current year tax; taxpayers with prior-year federal AGI above $150,000 ($75,000 if married filing separately) may have to pay more than 100% of the prior year - see the IA 1040ES instructions for the percentage.",
+      "source_urls": [
+        "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/estimated-income-tax-payments"
+      ],
+      "verified_on": "2026-12-24"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "slug": "idaho",
+      "state_income_tax": true,
+      "individual_quarterly_requirement": false,
+      "guide_url": null,
+      "agency": "Idaho State Tax Commission",
+      "estimated_tax_form": "51 (single voucher, not a quarterly schedule)",
+      "follows_federal_schedule": false,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "Idaho has an income tax but puts no individual on a quarterly calendar. Idaho Code section 63-3036A, which imposes the estimated-tax duty, applies to 'any corporation subject to this chapter' - not to individuals. Form 51, titled 'Estimated Payment of Individual Income Tax', is a single voucher with no quarterly due dates at all: it is used to pay what is needed for a valid filing extension (100% of last year's tax, or 80% of this year's estimate, paid by April 15; under $50 can be skipped) and to make optional prepayments towards the next year. There is no extension to pay, so interest runs on anything unpaid from April 15. A driver in Idaho therefore still needs the four federal payments, but owes the state nothing until filing. Note also that Idaho's own individual rate-schedule page, read 2026-12-27, still stops at tax year 2025 (0% up to $4,811 single / $9,622 joint, then 5.3%).",
+      "source_urls": [
+        "https://tax.idaho.gov/wp-content/uploads/forms/EFO00092/EFO00092_09-18-2025.pdf",
+        "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3036A/",
+        "https://tax.idaho.gov/taxes/income-tax/individual-income/individual-income-tax-rate-schedule/"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "slug": "illinois",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/illinois/",
+      "agency": "Illinois Department of Revenue (IDOR)",
+      "estimated_tax_form": "IL-1040-ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "more than $1,000 of Illinois tax after withholding and credits",
+      "note": null,
+      "source_urls": [
+        "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-es.pdf",
+        "https://tax.illinois.gov/questionsandanswers/answer.851.html",
+        "https://tax.illinois.gov/research/publications/bulletins/fy-2026-15.html",
+        "https://tax.illinois.gov/research/publications/pubs/illinois-estimated-payments-requirements-for-individuals-and-businesses.html",
+        "https://tax.illinois.gov/programs/electronicservices/1099w2.html",
+        "https://www.ilga.gov/legislation/ilcs/documents/003500050K703A.htm",
+        "https://www.ilga.gov/documents/legislation/ilcon/ilconstitution.htm"
+      ],
+      "verified_on": "2026-12-17"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "slug": "indiana",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Indiana Department of Revenue (DOR)",
+      "estimated_tax_form": "ES-40",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$1,000 or more of state AND county tax for the year not covered by withholding",
+      "note": "The $1,000 test counts state and county tax together: Indiana's local income tax (LIT) is assessed county by county on the same return, so the same profit crosses the line sooner in a high-LIT county than the state rate alone suggests. The underpayment penalty is 10% of each underpaid installment (Schedule IT-2210). Safe harbour: 90% of this year's tax or 100% of last year's, rising to 110% if last year's federal AGI was over $150,000 (single or joint) or over $75,000 married filing separately. Uneven gig income can be annualised on Schedule IT-2210A.",
+      "source_urls": [
+        "https://www.in.gov/dor/i-need-to/make-a-payment/estimated-payments/"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "slug": "kansas",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Kansas Department of Revenue",
+      "estimated_tax_form": "K-40ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$500 or more of Kansas income tax after withholding and credits",
+      "note": "The K-40ES instructions name self-employment earnings as the first example of income that needs estimated payments. Two brackets in 2026: 5.2% up to $23,000 of taxable income ($46,000 married filing jointly), 5.58% above; standard deduction $3,605 single, $8,240 joint, $6,180 head of household, $4,120 married filing separately. Starting late changes the amount, not the deadline: 1/3 of the year's estimate if you start by June 15, 1/2 by September 15, all of it by January 15. The January 15 payment can be skipped by filing the K-40 and paying in full by January 31, 2027. Safe harbour 90% / 100%, computed on Schedule K-210.",
+      "source_urls": [
+        "https://www.ksrevenue.gov/pdf/k-40es26.pdf",
+        "https://www.ksrevenue.gov/perstaxtypesii.html"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "slug": "michigan",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Michigan Department of Treasury",
+      "estimated_tax_form": "MI-1040ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$500 or more of Michigan income tax liability after credits and withholding",
+      "note": "Michigan follows the IRS rules for what counts as enough prepayment, but its penalty is its own: 25% for failing to file estimated payments at all, or 10% of the underpaid tax per quarter, computed on form MI-2210. Payments received after a due date are applied to the following quarter rather than the one they were meant for.",
+      "source_urls": [
+        "https://www.michigan.gov/taxes/questions/iit/accordion/estimate/am-i-required-to-make-estimated-tax-payments-1",
+        "https://www.michigan.gov/taxes/questions/iit/accordion/estimate/when-are-the-quarterly-estimated-tax-payments-due-1"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "slug": "minnesota",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Minnesota Department of Revenue",
+      "estimated_tax_form": "Estimated tax payment voucher (printed from the department's payment system; its estimated-tax page names no numbered individual form)",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$500 or more of Minnesota income tax expected after withholding and refundable credits",
+      "note": "Safe harbour: 90% of the current year's original liability (66.7% for farmers and commercial fishermen), or 100% of the prior year's total liability - 110% if federal adjusted gross income was more than $150,000. A nonresident or part-year resident must have had at least $1 of Minnesota liability to use the prior-year option. The January 15 payment can be skipped if the return is filed and paid in full by January 31.",
+      "source_urls": [
+        "https://www.revenue.state.mn.us/estimated-tax"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "slug": "missouri",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Missouri Department of Revenue",
+      "estimated_tax_form": "MO-1040ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$100 or more of Missouri estimated tax (Section 143.521.1, RSMo)",
+      "note": "The lowest threshold in this file: $100, ten times lower than the federal $1,000 and twenty-five times lower than Iowa's or Illinois' $1,000. A gig driver with only a few thousand dollars of Missouri profit is already over it. The January 15 voucher can be skipped if you file the return and pay in full by January 31. The addition to tax does not apply if each installment at least matched the prior year's tax (12-month year with a liability) or 90% of the current year's tax.",
+      "source_urls": [
+        "https://dor.mo.gov/forms/MO-1040ES_2026.pdf"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "slug": "north-carolina",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "North Carolina Department of Revenue",
+      "estimated_tax_form": "NC-40",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$1,000 or more of tax due after North Carolina withholding and credits, regardless of how much of your income is not subject to withholding",
+      "note": "North Carolina spells out that the threshold applies regardless of how much untaxed income you have. The January 15 payment can be skipped if you file the return and pay the entire balance by January 31. Underpayment interest is computed on form D-422 and does not apply if you had no tax liability for the previous year.",
+      "source_urls": [
+        "https://www.ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "slug": "nebraska",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Nebraska Department of Revenue",
+      "estimated_tax_form": "1040N-ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "Nebraska income tax, after Nebraska personal exemption credits, expected to exceed withholding and other credits by $500 or more",
+      "note": "The threshold is measured after the personal exemption credit ($176 per exemption for 2026), not before it. The 2026 rate schedule tops out at 4.55%, because the third and fourth brackets were set to the same rate by Neb. Rev. Stat. section 77-2715.03(2)(c)(v); standard deduction $8,850 single, $17,700 joint, $12,950 head of household. Safe harbour 90% / 100% / 110% (110% when 2026 federal AGI was over $150,000). Nebraska is ahead of most states: its 2027 voucher booklet was already published (Rev. 9-2026) while this file was being compiled.",
+      "source_urls": [
+        "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_1040N-ES.pdf",
+        "https://revenue.nebraska.gov/about/forms/individual-income-tax-forms"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    {
       "code": "NJ",
       "name": "New Jersey",
       "slug": "new-jersey",
@@ -225,6 +481,116 @@
         "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
       ],
       "verified_on": "2026-12-18"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "slug": "nevada",
+      "state_income_tax": false,
+      "guide_url": null,
+      "agency": "Nevada Department of Taxation",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax, and the ban is constitutional, not just legislative: Nevada Constitution Article 10, Section 1(9) - 'No income tax shall be levied upon the wages or personal income of natural persons.' The same subsection expressly leaves business income taxable, and the commerce tax definition reaches further than drivers expect: under NRS 363C.030(2)(b) a natural person IS a 'business entity' if they file a Schedule C. The tax itself, however, is imposed only on Nevada gross revenue above $4,000,000 (NRS 363C.200), and the Department may not require a return from anyone at or below that figure - so a gig driver files nothing with the state. Only the federal estimated payments apply.",
+      "source_urls": [
+        "https://www.leg.state.nv.us/Const/NvConst.html",
+        "https://www.leg.state.nv.us/nrs/NRS-363C.html"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "slug": "new-york",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/new-york/",
+      "agency": "NYS Department of Taxation and Finance",
+      "estimated_tax_form": "IT-2105",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$300 of New York State tax (plus $300 each for NYC and Yonkers)",
+      "note": null,
+      "source_urls": [
+        "https://www.tax.ny.gov/pit/file/tax-tables/2026.htm",
+        "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+        "https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm",
+        "https://www.tax.ny.gov/bus/mctmt/selfemp.htm",
+        "https://www.tax.ny.gov/pit/estimated_tax/who_must_make.htm",
+        "https://www.tax.ny.gov/pit/estimated_tax/estimated_tax_payment_due_dates.htm"
+      ],
+      "verified_on": "2026-12-17"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "slug": "ohio",
+      "state_income_tax": true,
+      "guide_url": "https://gigwriteoffs.com/states/ohio/",
+      "agency": "Ohio Department of Taxation",
+      "estimated_tax_form": "OUPC (Ohio Universal Payment Coupon)",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "More than $500 of Ohio tax liability (total tax minus credits) after Ohio withholding",
+      "note": "The same OUPC coupon is used for Ohio income tax and for school district income tax, which many Ohio school districts levy on top of the state tax. A driver living in such a district owes both, on the same four dates. Underpayment interest is computed on form IT/SD 2210 (R.C. 5747.09).",
+      "source_urls": [
+        "https://tax.ohio.gov/individual/resources/estimated-payments"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "slug": "oregon",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Oregon Department of Revenue",
+      "estimated_tax_form": "OR-40-V (Publication OR-ESTIMATE)",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$1,000 or more of tax expected after all credits and withholding, before subtracting any prior-year refund applied to this year",
+      "note": "Oregon's wording matters for drivers who rolled a refund forward: the $1,000 test is applied BEFORE that credit is subtracted. Safe harbour is 90% of the current year or 100% of the 2025 return. Separate from the state tax, drivers in the Portland area may also owe the Metro Supportive Housing Services tax (1%) and the Multnomah County Preschool for All tax (1.5% and up), administered by the City of Portland Revenue Division, not by the state - they start only above $125,000 of local taxable income for single filers ($200,000 joint), so most drivers are under them, but they are not covered by Form OR-40-V.",
+      "source_urls": [
+        "https://www.oregon.gov/dor/programs/individuals/Pages/PIT.aspx",
+        "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf",
+        "https://www.portland.gov/revenue/personal-tax"
+      ],
+      "verified_on": "2026-12-25"
     },
     {
       "code": "PA",
@@ -261,12 +627,79 @@
       "verified_on": "2026-12-18"
     },
     {
-      "code": "WA",
-      "name": "Washington",
-      "slug": "washington",
+      "code": "SC",
+      "name": "South Carolina",
+      "slug": "south-carolina",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "South Carolina Department of Revenue (SCDOR)",
+      "estimated_tax_form": "SC1040ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$100 or more of South Carolina income tax expected with the return",
+      "note": "$100 ties Missouri for the lowest declaration threshold in this file - 10 times lower than the federal $1,000. The SC1040ES vouchers are cumulative rather than four separate quarters: 1/4 of the year's estimate by April 15, 1/2 by June 15, 3/4 by September 15, all of it by January 15, so starting late means catching up, not paying less. You can skip the January 15 payment by filing the SC1040 and paying in full by February 1, 2027. The 2026 tax computation is 0% up to $3,640 of taxable income, 3% minus $109 up to $18,230, and 6% minus $656 above that.",
+      "source_urls": [
+        "https://dor.sc.gov/sites/dor/files/forms/SC1040ES_2026.pdf",
+        "https://dor.sc.gov/due-dates/individual-income-tax-1st-quarter-estimated-payment-due"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "slug": "south-dakota",
       "state_income_tax": false,
-      "guide_url": "https://gigwriteoffs.com/states/washington/",
-      "agency": "Washington Department of Revenue (DOR)",
+      "guide_url": null,
+      "agency": "South Dakota Department of Revenue",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax ('South Dakota is one of seven states that does not impose a state income tax', Department of Revenue), and no corporate income tax either. Only the federal estimated payments apply to gig earnings; sales, use and excise taxes can still reach a business, and a vehicle used in the business is still subject to the state's motor vehicle excise tax.",
+      "source_urls": [
+        "https://dor.sd.gov/individuals/taxes/",
+        "https://dor.sd.gov/businesses/taxes/"
+      ],
+      "verified_on": "2026-12-27"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "slug": "tennessee",
+      "state_income_tax": false,
+      "guide_url": null,
+      "agency": "Tennessee Department of Revenue",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax on earned income: the Hall income tax, which applied only to interest and dividends, is repealed for tax periods beginning on or after January 1, 2021. Only the federal estimated payments apply to gig earnings. Other state or local taxes may still reach the business itself.",
+      "source_urls": [
+        "https://www.tn.gov/revenue/taxes/hall-income-tax.html",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      ],
+      "verified_on": "2026-12-25"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "slug": "texas",
+      "state_income_tax": false,
+      "guide_url": "https://gigwriteoffs.com/states/texas/",
+      "agency": "Texas Comptroller of Public Accounts",
       "estimated_tax_form": null,
       "follows_federal_schedule": null,
       "due_dates": null,
@@ -274,135 +707,12 @@
       "threshold": null,
       "note": "No state individual income tax: only the federal estimated payments apply. Other state or local taxes may still reach gig work (see the state page).",
       "source_urls": [
-        "https://dor.wa.gov/taxes-rates/income-tax",
-        "https://app.leg.wa.gov/billsummary/?BillNumber=6346&Year=2025&Initiative=false",
-        "https://dor.wa.gov/file-pay-taxes/before-i-file/tax-classifications-common-business-activities",
-        "https://dor.wa.gov/taxes-rates/other-taxes/public-utility-tax",
-        "https://app.leg.wa.gov/RCW/default.aspx?cite=82.16.010",
-        "https://app.leg.wa.gov/RCW/default.aspx?cite=82.16.040",
-        "https://dor.wa.gov/open-business/apply-business-license",
-        "https://paidleave.wa.gov/tnc/",
+        "https://tcss.legis.texas.gov/resources/CN/htm/CN.8/CN.8.24-a.htm",
+        "https://comptroller.texas.gov/taxes/publications/98-806.php",
+        "https://comptroller.texas.gov/taxes/franchise/",
         "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
       ],
-      "verified_on": "2026-12-21"
-    },
-    {
-      "code": "AZ",
-      "name": "Arizona",
-      "slug": "arizona",
-      "state_income_tax": true,
-      "guide_url": "https://gigwriteoffs.com/states/arizona/",
-      "agency": "Arizona Department of Revenue (ADOR)",
-      "estimated_tax_form": "140ES",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "Arizona gross income (your federal AGI) above $75,000 \u2014 $150,000 joint \u2014 in both 2025 and 2026",
-      "note": null,
-      "source_urls": [
-        "https://azdor.gov/individuals/individual-estimated-tax-payments",
-        "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140ESBooklet.pdf",
-        "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140Booklet.pdf",
-        "https://www.azleg.gov/ars/43/01041.htm",
-        "https://www.azleg.gov/ars/43/01711.htm",
-        "https://azdor.gov/individuals/small-business-income-and-surcharge-guidance",
-        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
-      ],
-      "verified_on": "2026-12-21"
-    },
-    {
-      "code": "IA",
-      "name": "Iowa",
-      "slug": "iowa",
-      "state_income_tax": true,
-      "guide_url": null,
-      "agency": "Iowa Department of Revenue",
-      "estimated_tax_form": "IA 1040ES",
-      "follows_federal_schedule": false,
-      "due_dates": {
-        "q1": "2026-04-30",
-        "q2": "2026-06-30",
-        "q3": "2026-09-30",
-        "q4": "2027-01-31"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "$1,000 or more of tax on income not subject to withholding, for tax years beginning on or after January 1, 2026 (it was $200 before)",
-      "note": "Iowa is the clearest example of why the federal calendar cannot be assumed: every one of its four installments is due at the end of the month, not on the 15th, and the filing threshold rose fivefold starting with tax year 2026. Safe harbour: payments at least equal to the prior year liability (12-month year), or at least 90% of the current year tax; taxpayers with prior-year federal AGI above $150,000 ($75,000 if married filing separately) may have to pay more than 100% of the prior year - see the IA 1040ES instructions for the percentage.",
-      "source_urls": [
-        "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/estimated-income-tax-payments"
-      ],
-      "verified_on": "2026-12-24"
-    },
-    {
-      "code": "OH",
-      "name": "Ohio",
-      "slug": "ohio",
-      "state_income_tax": true,
-      "guide_url": "https://gigwriteoffs.com/states/ohio/",
-      "agency": "Ohio Department of Taxation",
-      "estimated_tax_form": "OUPC (Ohio Universal Payment Coupon)",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "More than $500 of Ohio tax liability (total tax minus credits) after Ohio withholding",
-      "note": "The same OUPC coupon is used for Ohio income tax and for school district income tax, which many Ohio school districts levy on top of the state tax. A driver living in such a district owes both, on the same four dates. Underpayment interest is computed on form IT/SD 2210 (R.C. 5747.09).",
-      "source_urls": [
-        "https://tax.ohio.gov/individual/resources/estimated-payments"
-      ],
-      "verified_on": "2026-12-25"
-    },
-    {
-      "code": "NC",
-      "name": "North Carolina",
-      "slug": "north-carolina",
-      "state_income_tax": true,
-      "guide_url": null,
-      "agency": "North Carolina Department of Revenue",
-      "estimated_tax_form": "NC-40",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "$1,000 or more of tax due after North Carolina withholding and credits, regardless of how much of your income is not subject to withholding",
-      "note": "North Carolina spells out that the threshold applies regardless of how much untaxed income you have. The January 15 payment can be skipped if you file the return and pay the entire balance by January 31. Underpayment interest is computed on form D-422 and does not apply if you had no tax liability for the previous year.",
-      "source_urls": [
-        "https://www.ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax"
-      ],
-      "verified_on": "2026-12-25"
+      "verified_on": "2026-12-16"
     },
     {
       "code": "VA",
@@ -433,32 +743,30 @@
       "verified_on": "2026-12-25"
     },
     {
-      "code": "MN",
-      "name": "Minnesota",
-      "slug": "minnesota",
-      "state_income_tax": true,
-      "guide_url": null,
-      "agency": "Minnesota Department of Revenue",
-      "estimated_tax_form": "Estimated tax payment voucher (printed from the department's payment system; its estimated-tax page names no numbered individual form)",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "$500 or more of Minnesota income tax expected after withholding and refundable credits",
-      "note": "Safe harbour: 90% of the current year's original liability (66.7% for farmers and commercial fishermen), or 100% of the prior year's total liability - 110% if federal adjusted gross income was more than $150,000. A nonresident or part-year resident must have had at least $1 of Minnesota liability to use the prior-year option. The January 15 payment can be skipped if the return is filed and paid in full by January 31.",
+      "code": "WA",
+      "name": "Washington",
+      "slug": "washington",
+      "state_income_tax": false,
+      "guide_url": "https://gigwriteoffs.com/states/washington/",
+      "agency": "Washington Department of Revenue (DOR)",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax: only the federal estimated payments apply. Other state or local taxes may still reach gig work (see the state page).",
       "source_urls": [
-        "https://www.revenue.state.mn.us/estimated-tax"
+        "https://dor.wa.gov/taxes-rates/income-tax",
+        "https://app.leg.wa.gov/billsummary/?BillNumber=6346&Year=2025&Initiative=false",
+        "https://dor.wa.gov/file-pay-taxes/before-i-file/tax-classifications-common-business-activities",
+        "https://dor.wa.gov/taxes-rates/other-taxes/public-utility-tax",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=82.16.010",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=82.16.040",
+        "https://dor.wa.gov/open-business/apply-business-license",
+        "https://paidleave.wa.gov/tnc/",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
       ],
-      "verified_on": "2026-12-25"
+      "verified_on": "2026-12-21"
     },
     {
       "code": "WI",
@@ -485,112 +793,6 @@
       "note": "Wisconsin states the threshold and the safe harbour as one combined test rather than two separate rules. Four equal installments on the federal dates; filing the 2026 return by January 31, 2027 and paying the balance counts as the January 15 installment, provided nothing was owed for the September or earlier installment. No estimated tax is required at all if you were a full-year Wisconsin resident in 2025 with no liability for that 12-month year. Interest is computed on Wisconsin Schedule U.",
       "source_urls": [
         "https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-inst.pdf"
-      ],
-      "verified_on": "2026-12-25"
-    },
-    {
-      "code": "MI",
-      "name": "Michigan",
-      "slug": "michigan",
-      "state_income_tax": true,
-      "guide_url": null,
-      "agency": "Michigan Department of Treasury",
-      "estimated_tax_form": "MI-1040ES",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "$500 or more of Michigan income tax liability after credits and withholding",
-      "note": "Michigan follows the IRS rules for what counts as enough prepayment, but its penalty is its own: 25% for failing to file estimated payments at all, or 10% of the underpaid tax per quarter, computed on form MI-2210. Payments received after a due date are applied to the following quarter rather than the one they were meant for.",
-      "source_urls": [
-        "https://www.michigan.gov/taxes/questions/iit/accordion/estimate/am-i-required-to-make-estimated-tax-payments-1",
-        "https://www.michigan.gov/taxes/questions/iit/accordion/estimate/when-are-the-quarterly-estimated-tax-payments-due-1"
-      ],
-      "verified_on": "2026-12-25"
-    },
-    {
-      "code": "MO",
-      "name": "Missouri",
-      "slug": "missouri",
-      "state_income_tax": true,
-      "guide_url": null,
-      "agency": "Missouri Department of Revenue",
-      "estimated_tax_form": "MO-1040ES",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "$100 or more of Missouri estimated tax (Section 143.521.1, RSMo)",
-      "note": "The lowest threshold in this file: $100, ten times lower than the federal $1,000 and twenty-five times lower than Iowa's or Illinois' $1,000. A gig driver with only a few thousand dollars of Missouri profit is already over it. The January 15 voucher can be skipped if you file the return and pay in full by January 31. The addition to tax does not apply if each installment at least matched the prior year's tax (12-month year with a liability) or 90% of the current year's tax.",
-      "source_urls": [
-        "https://dor.mo.gov/forms/MO-1040ES_2026.pdf"
-      ],
-      "verified_on": "2026-12-25"
-    },
-    {
-      "code": "OR",
-      "name": "Oregon",
-      "slug": "oregon",
-      "state_income_tax": true,
-      "guide_url": null,
-      "agency": "Oregon Department of Revenue",
-      "estimated_tax_form": "OR-40-V (Publication OR-ESTIMATE)",
-      "follows_federal_schedule": true,
-      "due_dates": {
-        "q1": "2026-04-15",
-        "q2": "2026-06-15",
-        "q3": "2026-09-15",
-        "q4": "2027-01-15"
-      },
-      "installment_split_pct": [
-        25,
-        25,
-        25,
-        25
-      ],
-      "threshold": "$1,000 or more of tax expected after all credits and withholding, before subtracting any prior-year refund applied to this year",
-      "note": "Oregon's wording matters for drivers who rolled a refund forward: the $1,000 test is applied BEFORE that credit is subtracted. Safe harbour is 90% of the current year or 100% of the 2025 return. Separate from the state tax, drivers in the Portland area may also owe the Metro Supportive Housing Services tax (1%) and the Multnomah County Preschool for All tax (1.5% and up), administered by the City of Portland Revenue Division, not by the state - they start only above $125,000 of local taxable income for single filers ($200,000 joint), so most drivers are under them, but they are not covered by Form OR-40-V.",
-      "source_urls": [
-        "https://www.oregon.gov/dor/programs/individuals/Pages/PIT.aspx",
-        "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf",
-        "https://www.portland.gov/revenue/personal-tax"
-      ],
-      "verified_on": "2026-12-25"
-    },
-    {
-      "code": "TN",
-      "name": "Tennessee",
-      "slug": "tennessee",
-      "state_income_tax": false,
-      "guide_url": null,
-      "agency": "Tennessee Department of Revenue",
-      "estimated_tax_form": null,
-      "follows_federal_schedule": null,
-      "due_dates": null,
-      "installment_split_pct": null,
-      "threshold": null,
-      "note": "No state individual income tax on earned income: the Hall income tax, which applied only to interest and dividends, is repealed for tax periods beginning on or after January 1, 2021. Only the federal estimated payments apply to gig earnings. Other state or local taxes may still reach the business itself.",
-      "source_urls": [
-        "https://www.tn.gov/revenue/taxes/hall-income-tax.html",
-        "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
       ],
       "verified_on": "2026-12-25"
     }
