@@ -423,6 +423,20 @@ def validate_deadlines(doc: dict) -> None:
         if not s.get("source_urls"):
             err(where, "no source_urls — a row without the agency page it came from is not usable")
         check_iso_date(f"{where} verified_on", s.get("verified_on", ""))
+
+        # Optional, being backfilled: what the state accepts as a prior-year shelter.
+        # Federally, paying 100% of last year's tax protects you (110% above $150,000 of
+        # AGI). That is not universal: Arkansas offers no prior-year shelter at all and
+        # the District of Columbia only offers 110%. Those two answers are the ones that
+        # cost money, so a row that claims either must spell it out in note, and a row
+        # that simply has not been verified must say that rather than imply "none".
+        harbor = s.get("prior_year_safe_harbor")
+        if harbor is not None:
+            allowed = {"100%", "110%", "none", "not stated on the pages read"}
+            if harbor not in allowed:
+                err(where, f"prior_year_safe_harbor={harbor!r} is not one of {sorted(allowed)}")
+            elif harbor in {"none", "not stated on the pages read"} and not s.get("note"):
+                err(where, "prior_year_safe_harbor says there is no verified prior-year shelter, so note must explain it")
         if s.get("state_income_tax") and s.get("individual_quarterly_requirement") is False:
             # A state can tax income and still put no individual on a quarterly calendar
             # (Idaho). Such a row must say so instead of inventing four dates, and it has
@@ -445,6 +459,10 @@ def validate_deadlines(doc: dict) -> None:
                 err(where, "state has an income tax but no estimated_tax_form")
             if not s.get("threshold"):
                 err(where, "state has an income tax but no threshold — the threshold is the first thing a driver needs")
+            # New Mexico ties the duty to the duty to file, not to an amount. A row may
+            # say so, but it must not leave a consumer guessing which it meant.
+            if "no dollar trigger" in (s.get("threshold") or "").lower() and not s.get("note"):
+                err(where, "threshold says there is no dollar trigger, so note must explain what the duty follows instead")
             matches = dates == fed_dates
             if s.get("follows_federal_schedule") is not matches:
                 err(where, "follows_federal_schedule disagrees with due_dates")

@@ -141,6 +141,58 @@ them. That is why a row like this has `due_dates: null`, `threshold: null` and
 `follows_federal_schedule: false`, and why CI now rejects any row that claims no quarterly
 requirement while still carrying dates, a split or a threshold.
 
+### Paying 100% of last year's tax does not protect you everywhere (Arkansas, DC)
+
+The advice everyone repeats — "just pay 100% of last year's tax and you cannot be penalised" — is a
+*federal* rule (110% above $150,000 of AGI), and two jurisdictions in this file do not offer it.
+
+**Arkansas** offers no prior-year shelter at all. The AR1000ES instructions for 2026 require the
+taxpayer to estimate "an amount not less than ninety percent (90%) of the amount actually due", and
+failing to pay that on a quarterly due date adds a penalty of **10% per annum, assessed quarterly**,
+on the underestimate. There is no sentence anywhere in the booklet letting last year's number stand
+in for this year's.
+
+**The District of Columbia** offers 110% and nothing below it: OTR lists the individual safe harbours
+as a current-year liability under $100, no DC liability in the preceding year, 90% of this year, or
+110% of last year — for a full-year resident. There is no plain-100% option at any income level, and
+underpayment interest is 10% **compounded daily**, charged automatically since 2005.
+
+That is why rows now carry an optional `prior_year_safe_harbor` field with one of `100%`, `110%`,
+`none`, or `not stated on the pages read`. The last value is deliberate: North Dakota's agency pages
+do not state the percentages and we would not guess them. CI rejects any other value, and requires a
+`note` whenever the answer is `none` or unverified.
+
+### A state can require estimated tax with no dollar threshold (New Mexico), or demand two conditions (North Dakota)
+
+Every other jurisdiction here answers "when must I pay?" with an amount. Two do not.
+
+**New Mexico** ties the duty to the duty to file: Section 7-2-12.2 NMSA 1978 requires estimated tax
+from *every individual who must file a New Mexico personal income tax return*. The $1,000 figure that
+appears on the department's page is not a threshold for paying — it is the point above which the
+department computes an underpayment penalty. New Mexico also accepts something no other state in this
+file does: a single lump sum paid on April 15 of the tax year instead of four instalments.
+
+**North Dakota** needs both conditions true at once — you must be required to pay *federal* estimated
+tax **and** expect more than $1,000 of North Dakota net tax liability. Fail either and the state wants
+nothing. In practice a driver fails the second one anyway, because North Dakota's bottom bracket is
+**0%**: on the rate table the agency had published as of 2026-12-28 (still labelled tax year 2025),
+the first $48,475 of North Dakota taxable income for a single filer is taxed at zero, then 1.95%, then
+2.50%. Note the date — that is the third agency in this file publishing stale numbers, after Idaho's
+rate page and Kentucky's "4 percent".
+
+### A driver in DC may also be an "unincorporated business"
+
+The District taxes unincorporated businesses separately from personal income, and D.C. Code
+[Sec. 47-1808.01](https://code.dccouncil.gov/us/dc/council/code/sections/47-1808.01) excludes a trade
+or business only where **more than 80% of gross income is from personal services actually rendered
+and capital is not a material income-producing factor**. For a rideshare or delivery driver the second
+half of that test is an open question, not a settled no: the car is the capital. If the tax applies,
+the exemption is $5,000
+([Sec. 47-1808.04](https://code.dccouncil.gov/us/dc/council/code/sections/47-1808.04)), the estimated
+threshold becomes $1,000 instead of $100, and the fourth business instalment is due **December 15**,
+not January 15. This file records the question in the DC `note`; it does not answer it, because the
+agency pages do not.
+
 ### "No income tax" states still have a definition problem (Nevada)
 
 Nevada's ban is constitutional, not merely legislative — Article 10, Section 1(9): *"No income tax

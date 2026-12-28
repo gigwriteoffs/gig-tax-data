@@ -1,10 +1,10 @@
 {
-  "description": "State estimated-income-tax deadlines, forms and filing thresholds for US gig workers (rideshare and delivery). One record per jurisdiction. The point of this file is that the federal April 15 / June 15 / September 15 / January 15 calendar is NOT universal: Virginia's first installment is due May 1 and every Iowa installment falls at the end of a month, and the filing thresholds differ by a factor of ten between states - $100 in Missouri against $1,000 federally.",
+  "description": "State estimated-income-tax deadlines, forms and filing thresholds for US gig workers (rideshare and delivery). One record per jurisdiction. The point of this file is that the federal April 15 / June 15 / September 15 / January 15 calendar is NOT universal: Virginia's first installment is due May 1, every Iowa installment falls at the end of a month, and Idaho sets no quarterly schedule for individuals at all. Neither is the dollar trigger: it runs from no dollar trigger whatsoever in New Mexico, where the duty follows the duty to file, and $100 in the District of Columbia, Missouri and South Carolina, up to the federal $1,000 - and North Dakota requires two conditions at once. Nor is the prior-year safe harbor: Arkansas offers none and the District of Columbia only 110%.",
   "tax_year": 2026,
   "status": "in progress",
   "coverage": {
     "jurisdictions_total": 51,
-    "covered": 28,
+    "covered": 34,
     "rule": "A jurisdiction is added only after its own agency page or form instructions has been read. No row is filled in from memory or from secondary sources."
   },
   "federal_schedule": {
@@ -45,6 +45,36 @@
         "https://www.revenue.alabama.gov/individual-corporate/individual-income-tax/"
       ],
       "verified_on": "2026-12-27"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "slug": "arkansas",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Arkansas Department of Finance and Administration (DFA)",
+      "estimated_tax_form": "AR1000ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "Estimated Arkansas tax reasonably expected to be more than $1,000",
+      "prior_year_safe_harbor": "none",
+      "note": "Arkansas is the only jurisdiction in this file whose voucher instructions offer no prior-year safe harbour at all: the taxpayer must estimate and pay at least 90% of the amount actually due, and failing that on a quarterly due date adds a penalty of 10% per annum, assessed quarterly, on the underestimate. A 100%-of-last-year payment, which protects you federally and in most states, protects you nowhere in Arkansas. Scale for a driver: the 2026 standard deduction is $2,470 per taxpayer, the personal credit is $29 ($58 for a couple filing jointly, $29 per dependent), net taxable income below $5,599 is taxed at 0%, and the top rate is 3.9%. The TY2026 voucher booklet is dated 10/13/2025 and the 2026 worksheet 10/17/2025.",
+      "source_urls": [
+        "https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES.pdf",
+        "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/individual-income-tax/"
+      ],
+      "verified_on": "2026-12-28"
     },
     {
       "code": "AZ",
@@ -111,6 +141,38 @@
         "https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html"
       ],
       "verified_on": "2026-12-16"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "slug": "district-of-columbia",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "DC Office of Tax and Revenue (OTR)",
+      "estimated_tax_form": "D-40ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "More than $100 of DC tax liability expected, if you live in DC and your gross income is not fully withheld",
+      "prior_year_safe_harbor": "110%",
+      "note": "The District ties Missouri and South Carolina for the lowest trigger ($100) and is stricter at the other end: its prior-year shelter is 110% of last year's liability for a full-year resident, with no plain 100% option at any income level, unlike the federal rule where 110% only applies above $150,000 of AGI. Interest of 10%, compounded daily, is charged automatically on any underpayment and has been since 2005; it is computed on Form D-2210. A separate trap for a self-employed driver: D.C. Code Sec. 47-1808.01 taxes an 'unincorporated business' and excludes a trade or business only where more than 80% of gross income comes from personal services actually rendered AND capital is not a material income-producing factor - whether a car makes capital material for a rideshare or delivery driver is an open question, not a settled no. If that tax applies, the exemption is $5,000 (Sec. 47-1808.04), the estimated threshold is $1,000 rather than $100, and the fourth business instalment is due December 15, not January 15.",
+      "source_urls": [
+        "https://otr.cfo.dc.gov/page/underpayment-estimated-tax-interest",
+        "https://otr.cfo.dc.gov/page/individual-income-tax-forms",
+        "https://code.dccouncil.gov/us/dc/council/code/sections/47-1808.01",
+        "https://code.dccouncil.gov/us/dc/council/code/sections/47-1808.04"
+      ],
+      "verified_on": "2026-12-28"
     },
     {
       "code": "FL",
@@ -393,6 +455,35 @@
       "verified_on": "2026-12-25"
     },
     {
+      "code": "MT",
+      "name": "Montana",
+      "slug": "montana",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Montana Department of Revenue",
+      "estimated_tax_form": "Montana Individual Income Tax Payment Voucher (Form IT)",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "More than $500 of Montana tax expected for the year",
+      "prior_year_safe_harbor": "100%",
+      "note": "Safe harbour is 90% of this year's liability or 100% of last year's. The state does not publish a numbered estimated-tax form for individuals - the same Form IT voucher is used for estimated payments and for a payment sent separately from a return - and the worksheets live in Montana Publication 1, Prepaying Income Tax (Worksheets ESW and ESA). Underpayment interest is computed on Form EST-I.",
+      "source_urls": [
+        "https://revenue.mt.gov/taxes/estimated-tax-payments"
+      ],
+      "verified_on": "2026-12-28"
+    },
+    {
       "code": "NC",
       "name": "North Carolina",
       "slug": "north-carolina",
@@ -419,6 +510,36 @@
         "https://www.ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax"
       ],
       "verified_on": "2026-12-25"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "slug": "north-dakota",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "North Dakota Office of State Tax Commissioner",
+      "estimated_tax_form": "ND-1ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "Two conditions at once: you are required to pay federal estimated income tax AND you expect more than $1,000 of North Dakota net tax liability",
+      "prior_year_safe_harbor": "not stated on the pages read",
+      "note": "North Dakota is the only state in this file that makes its requirement conditional on the federal one, so a driver who owes no federal estimated tax owes the state nothing regardless of the amount. The second condition is rarely met either: North Dakota's bottom bracket is 0%, so a typical gig profit produces no state tax at all. The rate table published on the agency's individual income tax page on 2026-12-28 is still labelled for the 2025 tax year (0% up to $48,475 of North Dakota taxable income for single filers and $40,475 married filing separately, then 1.95%, then 2.50%) - the third agency in this file publishing stale figures, after Idaho's rate page and Kentucky's. The penalty for underpaying is interest rather than a flat percentage; the agency page does not state the safe-harbour percentages and Form ND-1ES itself was not reachable on the dates read, so no percentage is claimed here.",
+      "source_urls": [
+        "https://www.tax.nd.gov/individual-income-tax",
+        "https://www.tax.nd.gov/individual-income-tax-deadlines"
+      ],
+      "verified_on": "2026-12-28"
     },
     {
       "code": "NE",
@@ -481,6 +602,35 @@
         "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
       ],
       "verified_on": "2026-12-18"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "slug": "new-mexico",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "New Mexico Taxation and Revenue Department (TRD)",
+      "estimated_tax_form": "PIT-ES",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "No dollar trigger at all: Section 7-2-12.2 NMSA 1978 requires estimated tax from every individual who must file a New Mexico personal income tax return",
+      "prior_year_safe_harbor": "100%",
+      "note": "New Mexico is the one jurisdiction in this file with no dollar threshold: the duty to pay estimated tax follows the duty to file, not an amount. What the $1,000 figure actually governs here is the penalty - the department computes an underpayment penalty only when the gap between the tax shown on the return and estimated payments plus withholding exceeds $1,000. Unusually, the instructions accept a single lump sum paid on April 15 of the tax year as an alternative to four timely instalments for avoiding that penalty. Safe harbour: 90% of the current year, or 100% of the prior year if a full 12-month New Mexico return was filed. The PIT-ES vouchers are not year-specific. Detail is in FYI-320.",
+      "source_urls": [
+        "https://www.tax.newmexico.gov/individuals/file-your-taxes-overview/estimated-payments/"
+      ],
+      "verified_on": "2026-12-28"
     },
     {
       "code": "NV",
@@ -741,6 +891,37 @@
         "https://www.tax.virginia.gov/individual-estimated-tax-payments"
       ],
       "verified_on": "2026-12-25"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "slug": "vermont",
+      "state_income_tax": true,
+      "guide_url": null,
+      "agency": "Vermont Department of Taxes",
+      "estimated_tax_form": "IN-114",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "Effectively $500: the IN-114 instructions state that if the tax liability due is less than $500 you will not be subject to penalty or interest charges",
+      "prior_year_safe_harbor": "100%",
+      "note": "Vermont states the trigger as an exemption from penalty rather than as a filing threshold: pay 100% of last year's liability or 90% of this year's in four equal amounts, and below $500 of liability due there is no penalty or interest either way. Underpayment is billed on Form IN-152 as daily interest plus a separate penalty of 1% per month per quarter, so late quarters compound in two ways at once. The department's own due-date table already carries January 18, 2028 for the last 2027 installment, because January 15, 2028 is a Saturday and the Monday is a federal holiday.",
+      "source_urls": [
+        "https://tax.vermont.gov/individuals/estimated-income-tax",
+        "https://tax.vermont.gov/sites/tax/files/documents/IN-114-2026.pdf",
+        "https://tax.vermont.gov/sites/tax/files/documents/IN-152-2025.pdf"
+      ],
+      "verified_on": "2026-12-28"
     },
     {
       "code": "WA",
