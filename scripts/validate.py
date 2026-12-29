@@ -437,6 +437,18 @@ def validate_deadlines(doc: dict) -> None:
                 err(where, f"prior_year_safe_harbor={harbor!r} is not one of {sorted(allowed)}")
             elif harbor in {"none", "not stated on the pages read"} and not s.get("note"):
                 err(where, "prior_year_safe_harbor says there is no verified prior-year shelter, so note must explain it")
+        # Optional, being backfilled: how much of THIS year the state is willing to
+        # accept. Federally the figure is 90%, and almost every state copies it, so a
+        # row that says anything else is either a real exception (Oklahoma asks for 70%)
+        # or a transcription mistake. Either way it must be explained in note, because a
+        # consumer that trusts a wrong number here underpays by design.
+        cur = s.get("current_year_safe_harbor_pct")
+        if cur is not None:
+            if not isinstance(cur, int) or not 0 < cur <= 100:
+                err(where, f"current_year_safe_harbor_pct={cur!r} is not a percentage")
+            elif cur != 90 and not s.get("note"):
+                err(where, f"current-year test is {cur}%, not the usual 90%, so note must say so")
+
         if s.get("state_income_tax") and s.get("individual_quarterly_requirement") is False:
             # A state can tax income and still put no individual on a quarterly calendar
             # (Idaho). Such a row must say so instead of inventing four dates, and it has

@@ -61,7 +61,7 @@ income figure to make it match your bank deposits.
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
 | [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 11 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
-| [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. 20 of 51 so far — see below. |
+| [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. 40 of 51 so far — see below. |
 | [`data/federal-tax-2026.json`](data/federal-tax-2026.json) | The federal side of the same calculation: self-employment tax rates and wage base, 2026 standard deduction, all three rate schedules, and the section 199A rules as amended for 2026. |
 | [`data/benchmarks-2026.csv`](data/benchmarks-2026.csv) | 192 worked scenarios: 8 income levels x 8 mileage levels x 3 filing statuses, with every intermediate figure. Generated from the file above and re-checked row by row in CI. |
 
@@ -192,6 +192,52 @@ the exemption is $5,000
 threshold becomes $1,000 instead of $100, and the fourth business instalment is due **December 15**,
 not January 15. This file records the question in the DC `note`; it does not answer it, because the
 agency pages do not.
+
+### Three states move the goalposts rather than the dates (Delaware, Oklahoma, Louisiana)
+
+Most of the variation in this file is in the dollar trigger. Three jurisdictions move something else.
+
+**Delaware** moves the calendar. Its first instalment — and its annual return — fall on **April 30**,
+two weeks after the federal date, after which the year rejoins the federal schedule on June 15,
+September 15 and January 15. Its trigger is **$800**, a figure used nowhere else: not the $500 of the
+mid-sized group, not the federal $1,000. See Form PIT-EST instructions for 2026 (rev. 11/10/25).
+
+**Oklahoma** moves the percentage. Everywhere else in this file the current-year test is 90%; Form
+OW-8-ES asks for **70%** — you may legally prepay only seven tenths of this year's Oklahoma tax. The
+bill for that generosity arrives as underpayment interest of **20% a year**, the highest rate here, and
+it is switched off entirely when the tax shown on the return is under $1,000. That pairing is why the
+record carries a `current_year_safe_harbor_pct` field: a tool that assumes 90% everywhere will tell an
+Oklahoma driver to overpay, and a tool that assumes the federal interest rate will understate the cost
+of getting it wrong. CI now requires a `note` whenever that field is not 90.
+
+**Louisiana** moves the trigger for couples. It is the only jurisdiction in this file where filing
+jointly doubles the figure: **$1,000 single, $2,000 joint** (Form IT-540ESi, 2026). Two drivers filing
+together can therefore owe twice as much before the state wants anything in advance. Louisiana is also
+the simplest arithmetic of any state with an income tax from 2026-01-01 — a flat 3% on federal AGI less
+a $12,875 / $25,750 standard deduction — and the only one whose estimated-tax instructions never
+mention a prior-year safe harbour at all; its record says `not stated on the pages read` rather than
+guessing that the federal 100% rule carries over.
+
+### Two conditions, two ways (North Dakota and Maine)
+
+North Dakota builds its second condition out of *federal* law: you must owe federal estimated tax **and**
+more than $1,000 of North Dakota tax. **Maine** builds its second condition out of *last year*: 36 M.R.S.
+section 5228 requires $1,000 or more of Maine tax this year **and** a prior-year Maine liability that was
+also $1,000 or more. The consequence is worth stating plainly, because no summary of "Maine estimated
+tax" says it: a driver whose first substantial year is 2026 owes Maine no instalments at all, because the
+prior-year leg fails. **Connecticut** reaches the same place by a different route — if you were a
+Connecticut resident last year and filed no return because you had no liability, no estimated tax is due
+this year whatever you earn.
+
+And one more trap that only shows up when you read the form a driver would actually use: **West
+Virginia's** $600 trigger is switched off when the unwithheld amount is under **10% of total estimated
+tax**, the reverse of the usual "small amounts still count". Its instruction booklet (IT-140ESI, dated
+September 2023) also still prints the pre-cut rate schedule of 2.36%–5.12%, while the department's own
+2025 schedule is 2.22%–4.82% and no 2026 schedule had been published as of 2026-12-29. Filling in that
+worksheet as printed overstates the tax. That is the fifth agency in this file publishing stale numbers,
+after Idaho, Kentucky, North Dakota and Georgia's 500-ES worksheet — and in Oklahoma's case the
+department's own link to the tax-year-2026 OW-8-ES returns 404 from its server, so the rules in that row
+were read in the 2027 form and confirmed word for word in the 2025 one.
 
 ### "No income tax" states still have a definition problem (Nevada)
 
