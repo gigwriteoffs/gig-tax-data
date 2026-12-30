@@ -424,6 +424,18 @@ def validate_deadlines(doc: dict) -> None:
             err(where, "no source_urls — a row without the agency page it came from is not usable")
         check_iso_date(f"{where} verified_on", s.get("verified_on", ""))
 
+        # Some agencies will not serve us at all (Colorado and Utah both answer a real
+        # browser with a Cloudflare challenge). A row may still be published when the
+        # rule itself was read in the state's own code, but then the form number is a
+        # thing we have NOT seen, and saying so is the whole point: a blank form field
+        # with no explanation reads as "this state has no form", which is a different
+        # and wrong claim. So the two must travel together, and an explanation must not
+        # sit next to a form number it would contradict.
+        if s.get("estimated_tax_form_note") and s.get("estimated_tax_form"):
+            err(where, "estimated_tax_form_note explains a form that could not be read, so estimated_tax_form must be null")
+        if s.get("state_income_tax") and not s.get("estimated_tax_form") and not s.get("estimated_tax_form_note"):
+            err(where, "no estimated_tax_form and nothing explaining its absence")
+
         # Optional, being backfilled: what the state accepts as a prior-year shelter.
         # Federally, paying 100% of last year's tax protects you (110% above $150,000 of
         # AGI). That is not universal: Arkansas offers no prior-year shelter at all and
@@ -459,15 +471,15 @@ def validate_deadlines(doc: dict) -> None:
                 err(where, "no individual quarterly requirement, so follows_federal_schedule must be false")
             if not s.get("note"):
                 err(where, "a state that taxes income but sets no quarterly schedule must explain that in note")
-            if not s.get("estimated_tax_form"):
-                err(where, "name the voucher the state does use, so a consumer does not read this as 'no form at all'")
+            if not s.get("estimated_tax_form") and not s.get("estimated_tax_form_note"):
+                err(where, "name the voucher the state does use, or say in estimated_tax_form_note why it could not be read")
         elif s.get("state_income_tax"):
             dates = s.get("due_dates") or {}
             if sorted(dates) != ["q1", "q2", "q3", "q4"]:
                 err(where, "due_dates must have q1..q4")
             for q, value in dates.items():
                 check_iso_date(f"{where} due_dates.{q}", value)
-            if not s.get("estimated_tax_form"):
+            if not s.get("estimated_tax_form") and not s.get("estimated_tax_form_note"):
                 err(where, "state has an income tax but no estimated_tax_form")
             if not s.get("threshold"):
                 err(where, "state has an income tax but no threshold — the threshold is the first thing a driver needs")

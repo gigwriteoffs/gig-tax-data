@@ -61,7 +61,7 @@ income figure to make it match your bank deposits.
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
 | [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 11 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
-| [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. 40 of 51 so far — see below. |
+| [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. 45 of 51 so far — see below. |
 | [`data/federal-tax-2026.json`](data/federal-tax-2026.json) | The federal side of the same calculation: self-employment tax rates and wage base, 2026 standard deduction, all three rate schedules, and the section 199A rules as amended for 2026. |
 | [`data/benchmarks-2026.csv`](data/benchmarks-2026.csv) | 192 worked scenarios: 8 income levels x 8 mileage levels x 3 filing statuses, with every intermediate figure. Generated from the file above and re-checked row by row in CI. |
 
@@ -238,6 +238,68 @@ worksheet as printed overstates the tax. That is the fifth agency in this file p
 after Idaho, Kentucky, North Dakota and Georgia's 500-ES worksheet — and in Oklahoma's case the
 department's own link to the tax-year-2026 OW-8-ES returns 404 from its server, so the rules in that row
 were read in the 2027 form and confirmed word for word in the 2025 one.
+
+### Hawaii is the one state that does not use the 15th
+
+Every other jurisdiction in this file that has instalments puts them on the 15th of a month, or moves
+one of them (Delaware's April 30, Virginia's May 1) or all of them (Iowa's month-ends). **Hawaii** keeps
+the four-payment shape and shifts every single date forward five days: **April 20, June 20 and September
+20, 2026, and January 20, 2027** (Form N-11 instructions, rev. 2026). A
+calendar built by copying the federal dates and relabelling the state is therefore five days early in
+Hawaii, which is harmless, and a calendar built from a secondary "states follow the federal schedule"
+claim is wrong in a way that costs an instalment.
+
+Hawaii is also the softest current-year test anywhere in this file. Form N-210's instructions set the
+required annual payment at the smaller of **60% of this year's tax** or 100% of last year's — thirty
+points below the federal 90%, ten below Colorado and Oklahoma, with no 110% step-up for higher incomes
+and underpayment interest of only 2/3% a month. Three different numbers now live in
+`current_year_safe_harbor_pct` (60, 70, 80), which is the reason that field exists: a tool that assumes
+90% everywhere tells a Hawaii driver to prepay half as much again as the state asks for.
+
+### Two states tax income and still have no quarterly calendar (Idaho and Utah)
+
+Idaho was the first: Idaho Code 63-3036A imposes the estimated-tax duty on corporations only, and Form 51
+carries no due dates. **Utah** is the second, and the proof is the absence rather than a sentence. Part 5
+of the Individual Income Tax Act is where every procedural duty lives — who must file, when tax is paid,
+interest, penalties — and it runs 501, 502, 503, 504, 505, 507 through 522, then 527 through 552, with no
+estimated-tax section anywhere in it. Quarterly instalments in Utah exist only for corporations, in
+chapter 7. What individuals get instead is a single test at the return due date: section 59-10-516 holds
+off the section 59-1-401 penalty during an extension if 90% of this year's tax or 100% of last year's has
+been paid by April 15.
+
+Both rows carry `individual_quarterly_requirement: false`, and CI already refuses to let such a row also
+carry four invented due dates. Utah's rate is flat **4.45%** from 2026-01-01 (section 59-10-104, as
+amended by chapter 250 of the 2026 General Session) — a figure most summaries have not caught up with,
+and H.B. 62 is already filed for the 2027 session.
+
+### When the agency will not let us read the form (Colorado and Utah)
+
+`tax.colorado.gov` and `tax.utah.gov` both answer a real browser with a Cloudflare challenge, so for
+these two we could not read the voucher at its source. We did not guess the form number from memory, and
+we did not leave the field blank without saying why — a blank `estimated_tax_form` next to an income-tax
+state reads as *"this state has no form"*, which is a different and false claim. Both rows set
+`estimated_tax_form` to `null` and carry a new **`estimated_tax_form_note`** explaining what was blocked
+and where the rule itself came from, and CI now requires that pairing: the note may not sit next to a
+form number it would contradict, and an income-tax row may not have neither.
+
+For Colorado the rule came from the statute, which is better than the form anyway. C.R.S. section
+39-22-605 sets four 25% instalments on the federal dates, a required annual payment of the lesser of
+**70%** of this year's Colorado liability or 100% of last year's (110% above $150,000 of prior-year
+federal AGI, $75,000 filing separately), no addition to tax when the year's tax after credits is under
+$1,000, and — stated explicitly, which is unusual — that the interest under section 39-21-110.5 is *the
+only* penalty for underpaying.
+
+### Maryland prices in your county, and asks for 110% from everyone
+
+Two things about **Maryland** break assumptions a federal-shaped tool makes. First, the prior-year
+shelter is **110% with no income condition**: the 2026 PV worksheet tells anyone expecting more income
+than last year to pay at least 110% of the prior year's tax, where the federal rule and nearly every
+state only step up above $150,000 of AGI. Second, the **county** income tax rides on the same voucher, so
+the $500 trigger is measured on state plus local tax together — county rates for 2026 run from 2.25%
+(Worcester, and the rate nonresidents use) to 3.30% (Dorchester and Kent), with Anne Arundel and Frederick
+on graduated local schedules. A driver in Dorchester County therefore crosses Maryland's $500 line at a
+noticeably lower profit than the state rate alone implies. Maryland also lets you drop the January 15
+instalment by filing the return and paying the balance by **January 31**.
 
 ### "No income tax" states still have a definition problem (Nevada)
 
