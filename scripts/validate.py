@@ -461,7 +461,33 @@ def validate_deadlines(doc: dict) -> None:
             elif cur != 90 and not s.get("note"):
                 err(where, f"current-year test is {cur}%, not the usual 90%, so note must say so")
 
-        if s.get("state_income_tax") and s.get("individual_quarterly_requirement") is False:
+        # Mississippi: the state plainly has an income tax, but neither its revenue
+        # department nor the Secretary of State (who publishes the department's
+        # regulations) will serve us, and the Legislature publishes bill text rather than
+        # the Code, so the estimated-tax rule has no primary source we can reach at all.
+        # That is a third state of knowledge, distinct from "no quarterly requirement",
+        # and it must not be able to masquerade as either of the other two: a consumer
+        # has to be able to tell "we checked and there is nothing" from "we could not
+        # check". So the row carries individual_quarterly_requirement=None plus an
+        # explicit list of the fields that are missing, and may not invent any of them.
+        if s.get("state_income_tax") and s.get("individual_quarterly_requirement") is None \
+                and "individual_quarterly_requirement" in s:
+            unverified = s.get("unverified_at_source")
+            if not isinstance(unverified, list) or not unverified:
+                err(where, "individual_quarterly_requirement is null, so unverified_at_source must list what could not be read")
+            else:
+                for field in unverified:
+                    if s.get(field) not in (None, [], {}):
+                        err(where, f"{field} is listed in unverified_at_source but carries a value")
+                if "individual_quarterly_requirement" not in unverified:
+                    err(where, "individual_quarterly_requirement is null but is not listed in unverified_at_source")
+            if s.get("follows_federal_schedule") is not None:
+                err(where, "the quarterly rule was not read, so follows_federal_schedule must be null, not a guess")
+            if not s.get("estimated_tax_form_note"):
+                err(where, "say in estimated_tax_form_note which sources refused us")
+            if not s.get("note"):
+                err(where, "a row published with its rule unverified must explain in note what IS verified")
+        elif s.get("state_income_tax") and s.get("individual_quarterly_requirement") is False:
             # A state can tax income and still put no individual on a quarterly calendar
             # (Idaho). Such a row must say so instead of inventing four dates, and it has
             # to carry the statute or the form that proves the absence.

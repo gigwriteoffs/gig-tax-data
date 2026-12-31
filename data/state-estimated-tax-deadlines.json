@@ -1,11 +1,11 @@
 {
   "description": "State estimated-income-tax deadlines, forms and filing thresholds for US gig workers (rideshare and delivery). One record per jurisdiction. The point of this file is that the federal April 15 / June 15 / September 15 / January 15 calendar is NOT universal: Hawaii pays on the 20th of each of those months instead of the 15th, Delaware's first instalment is due April 30, Virginia's May 1, every Iowa instalment falls at the end of a month, and Idaho and Utah set no quarterly schedule for individuals at all. Neither is the dollar trigger: it runs from no dollar trigger whatsoever in New Mexico, where the duty follows the duty to file, and $100 in the District of Columbia, Missouri and South Carolina, through $400 in Massachusetts and New Jersey, $600 in West Virginia and $800 in Delaware, up to $2,000 for a Louisiana couple - the only state that doubles the figure for joint filers. Nor are the escape routes: the share of this year's tax you must actually cover runs from 60% in Hawaii and 70% in Colorado and Oklahoma to the federal 90% and Massachusetts's 80%, Arkansas offers no prior-year shelter at all, the District of Columbia and Maryland only 110%, Oklahoma charges 20% a year on underpayments, and North Dakota and Maine each require two conditions at once before any instalment is due.",
   "tax_year": 2026,
-  "status": "in progress",
+  "status": "complete for 2026 (51 of 51 jurisdictions); Mississippi is published with its estimated-tax rule unverified",
   "coverage": {
     "jurisdictions_total": 51,
-    "covered": 45,
-    "rule": "A jurisdiction is added only after its own agency page, its form instructions, or the state's own code has been read. No row is filled in from memory or from secondary sources. Where an agency blocks us outright (Colorado and Utah answer a real browser with a Cloudflare challenge), the rule comes from the statute and estimated_tax_form is left null with estimated_tax_form_note saying why."
+    "covered": 51,
+    "rule": "A jurisdiction is added only after its own agency page, its form instructions, the state's own code, an enrolled bill or the agency's own annual report has been read. No row is filled in from memory or from secondary sources. Where an agency blocks us outright, the rule is taken from the statute and estimated_tax_form is left null with estimated_tax_form_note saying what could not be read. Where even the rule has no reachable primary source (Mississippi), the row is still published but individual_quarterly_requirement is null and every missing field is named in unverified_at_source, so a consumer can tell 'we checked and there is nothing' from 'we could not check'."
   },
   "federal_schedule": {
     "q1": "2026-04-15",
@@ -18,6 +18,24 @@
   "license": "MIT",
   "maintainer": "GigWriteOffs (Beavers Digital LLC)",
   "states": [
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "slug": "alaska",
+      "state_income_tax": false,
+      "guide_url": null,
+      "agency": "Alaska Department of Revenue",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax, and Alaska says so inside its income-tax chapter rather than in a constitutional ban. AS 43.20.010, 'Tax on individuals, fiduciaries, and corporations', was repealed by section 13 of chapter 70, SLA 1975, and AS 43.20.012(a) now provides that the tax imposed by the chapter 'does not apply to ... an individual'. The odd corner worth knowing: AS 43.20.012(b) together with AS 43.20.013 lets an individual file a return under that same chapter for the sole purpose of claiming a credit of up to $100 for certain contributions - a return under an income tax that does not apply to the filer. Only the federal estimated payments matter to a driver. tax.alaska.gov could not be read at all (DataDome captcha even in a real browser), so this row comes from the Legislature's own statute text.",
+      "source_urls": [
+        "https://www.akleg.gov/basis/statutes.asp#43.20"
+      ],
+      "verified_on": "2026-12-31"
+    },
     {
       "code": "AL",
       "name": "Alabama",
@@ -494,6 +512,38 @@
       "verified_on": "2026-12-27"
     },
     {
+      "code": "KY",
+      "name": "Kentucky",
+      "slug": "kentucky",
+      "state_income_tax": true,
+      "individual_quarterly_requirement": true,
+      "guide_url": null,
+      "agency": "Kentucky Department of Revenue",
+      "estimated_tax_form": null,
+      "estimated_tax_form_note": "KRS 141.305 names no form, and revenue.ky.gov returns 404 on every forms page we tried - the site is a SharePoint rebuild whose sitemap lists only PDFs up to 2016 - so the voucher number could not be read at the source.",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "more than $5,000 of GROSS income from sources other than wages subject to Kentucky withholding (or adjusted gross income at the KRS 141.180 filing threshold) - but no estimated tax at all if the liability is reasonably expected to be $500 or less",
+      "prior_year_safe_harbor": "100%",
+      "note": "Kentucky is the only jurisdiction in this file whose trigger is measured in gross receipts instead of tax. KRS 141.305(1)(a) starts the duty once non-wage gross income is reasonably expected to exceed $5,000 - a figure a full-time driver passes in a couple of months - and only KRS 141.305(2) rescues them, by excusing anyone whose estimated liability is $500 or less. Timing and arithmetic are not written out at all: KRS 141.305(3) sends you to 26 U.S.C. section 6654, which is why the dates are the federal four, with four exceptions spelled out in the statute - the Kentucky liability is what you compute on, federal-only provisions drop out, the addition to tax becomes a penalty under KRS 131.180, and the underpayment rate comes from KRS 131.183 instead of section 6621. The rate is a flat 3.5% from January 1, 2026 (HB 1, 2025 Regular Session), which the department's own site was still printing as '4 percent' when we checked on 2026-12-27.",
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49196",
+        "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=37674"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    {
       "code": "LA",
       "name": "Louisiana",
       "slug": "louisiana",
@@ -701,6 +751,35 @@
       "verified_on": "2026-12-25"
     },
     {
+      "code": "MS",
+      "name": "Mississippi",
+      "slug": "mississippi",
+      "state_income_tax": true,
+      "individual_quarterly_requirement": null,
+      "unverified_at_source": [
+        "individual_quarterly_requirement",
+        "due_dates",
+        "threshold",
+        "estimated_tax_form",
+        "installment_split_pct"
+      ],
+      "guide_url": null,
+      "agency": "Mississippi Department of Revenue",
+      "estimated_tax_form": null,
+      "estimated_tax_form_note": "Not read at the source: dor.ms.gov answers 'you have been blocked' and sos.ms.gov, which publishes the Administrative Code containing the department's income-tax regulations, answers a Cloudflare challenge even to a real browser. The Legislature publishes bill text but not the Code itself, so the estimated-tax rule has no primary source we can reach.",
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "rate_2026_pct": 4.0,
+      "zero_rate_band_usd": 10000,
+      "note": "The only row in this file published with its estimated-tax rule unverified, and the fields that are missing are listed in unverified_at_source rather than guessed. What IS verified comes from the enrolled bill: H.B. 1 of the 2025 Regular Session (As Sent to Governor), amending Miss. Code section 27-7-5, levies NO tax at all on the first $10,000 of taxable income - the 0-to-5,000 band since 2022 and the 5,000-to-10,000 band since 2023 - and above $10,000 sets 4.7% for 2024, 4.4% for 2025, 4% for 2026, 3.75% for 2027, 3.5% for 2028, 3.25% for 2029 and 3% from 2030, with further triggered cuts from 2031 once the Working Cash-Stabilization Reserve Fund is full. S corporations are outside the tax (section 27-7-5(2)). For a driver this means the state rate matters much less than the $10,000 that is simply not taxed; the federal estimated payments are unaffected either way.",
+      "source_urls": [
+        "https://billstatus.ls.state.ms.us/documents/2025/pdf/HB/0001-0099/HB0001SG.pdf"
+      ],
+      "verified_on": "2026-12-31"
+    },
+    {
       "code": "MT",
       "name": "Montana",
       "slug": "montana",
@@ -815,6 +894,24 @@
         "https://revenue.nebraska.gov/about/forms/individual-income-tax-forms"
       ],
       "verified_on": "2026-12-27"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "slug": "new-hampshire",
+      "state_income_tax": false,
+      "guide_url": null,
+      "agency": "New Hampshire Department of Revenue Administration",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax for 2026. New Hampshire never taxed wages or self-employment income, and the interest-and-dividends tax that used to catch some filers is gone too: RSA chapter 77, 'Taxation of Incomes', is repealed in its entirety by 2021, 91:99, II, effective January 1, 2025. The repealed chapter is the right thing to cite, because plenty of 2026 writing still tells New Hampshire residents to file Form DP-10 and to make quarterly interest-and-dividends estimates. Only the federal estimated payments apply. revenue.nh.gov answers us with Access Denied, so this row comes from the General Court's own RSA text.",
+      "source_urls": [
+        "https://www.gencourt.state.nh.us/rsa/html/V/77/77-mrg.htm"
+      ],
+      "verified_on": "2026-12-31"
     },
     {
       "code": "NJ",
@@ -1053,6 +1150,38 @@
         "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
       ],
       "verified_on": "2026-12-18"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "slug": "rhode-island",
+      "state_income_tax": true,
+      "individual_quarterly_requirement": true,
+      "guide_url": null,
+      "agency": "Rhode Island Division of Taxation",
+      "estimated_tax_form": null,
+      "estimated_tax_form_note": "No form number is given because the statute names none and tax.ri.gov serves a Cloudflare challenge even to a real browser, so the voucher could not be read at the source. The rule itself was read in the General Laws.",
+      "follows_federal_schedule": true,
+      "due_dates": {
+        "q1": "2026-04-15",
+        "q2": "2026-06-15",
+        "q3": "2026-09-15",
+        "q4": "2027-01-15"
+      },
+      "installment_split_pct": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "threshold": "$250 or more of Rhode Island personal income tax in excess of allowable credits",
+      "prior_year_safe_harbor": "not stated on the pages read",
+      "note": "Rhode Island's trigger is $250 - the second-lowest in this file after the $100 of the District of Columbia, Missouri and South Carolina - and it is set by statute, not by a form: R.I. Gen. Laws section 44-30-55(a) requires a declaration once the Rhode Island tax can reasonably be expected to exceed allowable credits by $250 or more, whether or not a federal declaration is required. Section 44-30-56 then fixes the payments as EQUAL instalments on April 15, June 15, September 15 and January 15. Two details that only the statute carries: the declaration itself is due on the 15th day of the fourth month of the taxable year, and filing the return with full payment by the 15th day of the second month after year end counts as the declaration if none was otherwise due. The prior-year shelter is not in sections 44-30-55 or 44-30-56 and the Division's own pages would not load for us, so it is recorded here as unverified rather than assumed to be the federal 100%.",
+      "source_urls": [
+        "https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-IV/44-30-55.htm",
+        "https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-IV/44-30-56.htm"
+      ],
+      "verified_on": "2026-12-31"
     },
     {
       "code": "SC",
@@ -1308,6 +1437,25 @@
         "https://tax.wv.gov/Documents/PIT/2025/it140.TaxRateSchedules.2025.pdf"
       ],
       "verified_on": "2026-12-29"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "slug": "wyoming",
+      "state_income_tax": false,
+      "guide_url": null,
+      "agency": "Wyoming Department of Revenue",
+      "estimated_tax_form": null,
+      "follows_federal_schedule": null,
+      "due_dates": null,
+      "installment_split_pct": null,
+      "threshold": null,
+      "note": "No state individual income tax. The proof used here is the department's own 2026 Annual Report (fiscal year July 1, 2025 - June 30, 2026): the agency is made up of the Liquor, Excise, Administrative Services, Mineral and Property Tax divisions, and the word 'income' does not appear anywhere in the report; revenue.wyo.gov likewise lists only Excise, Mineral and Property Tax divisions. Unlike Texas and Nevada, no constitutional prohibition is cited here, because we have not read one at a primary source - wyoleg.gov's statute viewer would not page to Title 39 for us and its statute-download page 404s. So this row claims only what the agency's own report shows: Wyoming levies no individual income tax today. Only the federal estimated payments apply.",
+      "source_urls": [
+        "https://revenue.wyo.gov/annual-reports",
+        "https://drive.google.com/file/d/16k2mqwVfabA8AleQYQkHvgGmM2HAivaY/view"
+      ],
+      "verified_on": "2026-12-31"
     }
   ]
 }

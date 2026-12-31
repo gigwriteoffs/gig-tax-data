@@ -61,7 +61,7 @@ income figure to make it match your bank deposits.
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
 | [`data/state-estimated-tax.json`](data/state-estimated-tax.json) | 11 states: individual income tax brackets, what the state subtracts before applying them, whether it starts from federal AGI or from Schedule C profit, QBI conformity, estimated-tax form, threshold and installment split. |
-| [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. 45 of 51 so far — see below. |
+| [`data/state-estimated-tax-deadlines.json`](data/state-estimated-tax-deadlines.json) | Deadlines, forms and filing thresholds for state estimated tax, one record per jurisdiction, each with the agency page it was read from and the date it was read. **All 51** — see below. |
 | [`data/federal-tax-2026.json`](data/federal-tax-2026.json) | The federal side of the same calculation: self-employment tax rates and wage base, 2026 standard deduction, all three rate schedules, and the section 199A rules as amended for 2026. |
 | [`data/benchmarks-2026.csv`](data/benchmarks-2026.csv) | 192 worked scenarios: 8 income levels x 8 mileage levels x 3 filing statuses, with every intermediate figure. Generated from the file above and re-checked row by row in CI. |
 
@@ -288,6 +288,88 @@ For Colorado the rule came from the statute, which is better than the form anywa
 federal AGI, $75,000 filing separately), no addition to tax when the year's tax after credits is under
 $1,000, and — stated explicitly, which is unusual — that the interest under section 39-21-110.5 is *the
 only* penalty for underpaying.
+
+### Nine states, not six, have no individual income tax (Alaska, New Hampshire, Wyoming)
+
+The familiar list is Texas, Florida, Washington, Tennessee, Nevada and South Dakota. Three more belong on
+it for 2026, and each got there by a different route — which is part of why all three are badly covered.
+
+**Alaska** is the strange one: it *has* an income-tax chapter, and that chapter says it does not apply to
+you. AS 43.20.010, *Tax on individuals, fiduciaries, and corporations*, was repealed by section 13 of
+chapter 70, SLA 1975, and AS 43.20.012(a) now reads that the tax imposed by the chapter "does not apply
+to ... an individual". Then AS 43.20.012(b) together with AS 43.20.013 lets an individual file a return
+under that same chapter anyway, for the single purpose of claiming a credit of up to $100 for certain
+contributions — a return under an income tax that does not apply to the filer.
+
+**New Hampshire** is the one most likely to be stale in a tool written before 2025. It never taxed wages
+or self-employment income, but it did tax interest and dividends, and a lot of current writing still tells
+residents to file Form DP-10 and estimate against it. RSA chapter 77, *Taxation of Incomes*, is **repealed
+in its entirety** by 2021, 91:99, II, effective January 1, 2025. For 2026 there is nothing left to
+estimate.
+
+**Wyoming** we could only prove from the agency's own report, and the row says exactly that. Neither the
+statute viewer nor the statute-download page at `wyoleg.gov` would serve us, so the citation is the
+Department of Revenue's **2026 Annual Report** (fiscal year ending 30 June 2026): the department is made
+up of the Liquor, Excise, Administrative Services, Mineral and Property Tax divisions, and the word
+"income" does not appear anywhere in it. Note what the row does *not* claim: unlike Texas and Nevada,
+no constitutional prohibition is cited, because we have not read one at a primary source. "Levies none
+today" and "could never levy one" are different statements and this file only makes the first.
+
+### Kentucky is the only state that triggers on gross income, not on tax
+
+Every other threshold in this file is an amount of *tax* — $100 in DC, $500 in California, $1,000 in
+Oregon. **Kentucky** measures something else entirely. KRS 141.305(1)(a) starts the duty once gross income
+from sources other than wages subject to Kentucky withholding is reasonably expected to exceed **$5,000**,
+which a full-time driver passes in roughly two months of gross fares. What saves most of them is
+KRS 141.305(2): no estimated tax at all if the liability is expected to be **$500 or less**. So the
+correct logic for Kentucky is two tests in order, not one, and a tool that models only the dollar-of-tax
+threshold will tell a $30,000-gross driver with a small liability that Kentucky never applied to them —
+right answer, wrong reason, and wrong the moment the liability crosses $500.
+
+Kentucky also writes none of the mechanics down: KRS 141.305(3) simply adopts 26 U.S.C. section 6654 for
+both timing and arithmetic, with four substitutions (the Kentucky liability is the base, federal-only
+provisions drop out, the addition to tax becomes a penalty under KRS 131.180, and the underpayment rate
+comes from KRS 131.183 rather than section 6621). The rate is a flat 3.5% from 1 January 2026 (HB 1, 2025
+Regular Session) — the department's own site was still printing "4 percent" when we checked it.
+
+### Mississippi: when even the rule has no reachable source
+
+Mississippi is the only row in this file published with its estimated-tax rule **unverified**, and it is
+worth explaining why we published it at all rather than leaving a hole at 50 of 51.
+
+Everything is blocked. `dor.ms.gov` answers *"you have been blocked"*. `sos.ms.gov`, which publishes the
+Administrative Code containing the department's own income-tax regulations, answers a Cloudflare challenge
+even to a real browser. The Legislature publishes bill text but not the Code. There is no primary source
+for the Mississippi estimated-tax schedule that we can reach.
+
+What we can reach is the enrolled bill, and it carries the part that matters most to a driver. H.B. 1 of
+the 2025 Regular Session (*As Sent to Governor*), amending Miss. Code section 27-7-5, levies **no tax at
+all on the first $10,000** of taxable income — the first $5,000 since 2022, the next $5,000 since 2023 —
+and above $10,000 sets 4.7% (2024), 4.4% (2025), **4% (2026)**, 3.75% (2027), 3.5% (2028), 3.25% (2029)
+and 3% from 2030, with further triggered cuts from 2031 once the Working Cash-Stabilization Reserve Fund
+is full. S corporations are outside the tax entirely.
+
+So the row ships with `state_income_tax: true`, `individual_quarterly_requirement: **null**`, and a new
+**`unverified_at_source`** array naming every field we could not fill. That third state of knowledge is
+the point: `false` means *we read the law and there is no quarterly requirement* (Idaho, Utah), `null`
+plus `unverified_at_source` means *we could not read anything*. CI enforces the difference — a null row
+may not carry invented dates, a threshold, a split or a guessed `follows_federal_schedule`, and it must
+name the missing fields and explain in `note` what *is* verified.
+
+### Rhode Island's $250, and why the statute beat the form
+
+**Rhode Island** has the second-lowest trigger in the file after the $100 of DC, Missouri and South
+Carolina, and it lives in the statute rather than on a form: R.I. Gen. Laws section 44-30-55(a) requires a
+declaration once the Rhode Island tax can reasonably be expected to exceed allowable credits by **$250 or
+more**, *whether or not* a federal declaration is required — so the federal $1,000 trigger tells a Rhode
+Island driver nothing. Section 44-30-56 then fixes four **equal** instalments on the federal dates.
+
+`tax.ri.gov` would not serve us, so this row too has `estimated_tax_form: null` with a note. Two details
+came out of the statute that a voucher would probably not have shown: the declaration itself is due on the
+15th day of the *fourth month* of the taxable year, and filing the return with full payment by the 15th
+day of the *second month* after year end counts as the declaration if none was otherwise due. The
+prior-year shelter is in neither section, so it is recorded as `"not stated on the pages read"` rather
+than assumed to be the federal 100%.
 
 ### Maryland prices in your county, and asks for 110% from everyone
 
