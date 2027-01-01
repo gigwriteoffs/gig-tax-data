@@ -56,6 +56,32 @@ def validate_mileage(doc: dict) -> None:
         if nxt.get("published") is False and any(r.get("year") == nxt.get("year") for r in rates):
             err(name, f"next_year says {nxt.get('year')} is unpublished but rates contain that year")
 
+    # The depreciation component of the business rate. It is part of the rate, so it can
+    # never exceed the business rate for the same year; a value above it would mean the
+    # IRS treats more than the whole deduction as depreciation, which is impossible.
+    br = doc.get("basis_reduction")
+    if isinstance(br, dict):
+        for field in ("description", "source", "source_url", "cents_per_mile"):
+            if field not in br:
+                err(f"{name}.basis_reduction", f"missing field {field!r}")
+        cpm = br.get("cents_per_mile", {})
+        if not isinstance(cpm, dict) or not cpm:
+            err(f"{name}.basis_reduction", "cents_per_mile must be a non-empty object keyed by year")
+            cpm = {}
+        for year_key, cents in cpm.items():
+            where = f"{name}.basis_reduction.cents_per_mile[{year_key}]"
+            if not re.fullmatch(r"\d{4}", str(year_key)):
+                err(where, "year key must be a four-digit year")
+                continue
+            if not isinstance(cents, (int, float)) or cents <= 0:
+                err(where, f"must be a positive number, got {cents!r}")
+                continue
+            business = [r.get("business") for r in rates if r.get("year") == int(year_key)]
+            if not business:
+                err(where, f"no business rate on file for {year_key}")
+            elif cents > min(b for b in business if isinstance(b, (int, float))):
+                err(where, f"depreciation {cents} exceeds the business rate for {year_key}")
+
     seen_periods: set[str] = set()
 
     for i, r in enumerate(rates):

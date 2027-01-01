@@ -1,16 +1,41 @@
 {
-  "description": "IRS standard mileage rates, in cents per mile. Years where the rate changed mid-year are split into separate periods.",
+  "description": "IRS standard mileage rates, in cents per mile. Years where the rate changed mid-year are split into separate periods. Also carries the depreciation (basis reduction) component of the business rate.",
   "source": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-  "last_verified": "2026-12-22",
+  "last_verified": "2027-01-01",
   "unit": "cents_per_mile",
   "next_year": {
-    "year": 2027,
+    "year": 2028,
     "published": false,
-    "checked": "2026-12-28",
-    "note": "As of 2026-12-28 the IRS has not published a standard mileage rate for 2027. The rate table on irs.gov still ends with the 2026-07-01/2026-12-31 period, and the newest release in the IRS newsroom is IR-2026-151 (11 Dec 2026). Do not extrapolate a 2027 rate: 2026 alone had two different rates, so the trend tells you nothing. Until the IRS publishes it, 2027 mileage is unknown, not 76 cents.",
+    "checked": "2027-01-01",
+    "note": "The 2027 rate is now published and is in 'rates' below (76.5 cents, Notice 2027-2). Nothing is known about 2028. Do not extrapolate: 2026 alone had two different rates, and a mid-year revision is possible in any year, so the trend tells you nothing. Note that on 2027-01-01 the IRS rate table at source still ended with the 2026-07-01/2026-12-31 period even though Notice 2027-2 had been out for four days -- when the table and the notice disagree, the notice wins.",
     "watch_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates"
   },
+  "basis_reduction": {
+    "description": "The portion of the business standard mileage rate treated as depreciation, in cents per mile. Deducting a business mile at the standard rate reduces the vehicle's tax basis by this amount, which can create taxable gain when the car is later sold or traded in.",
+    "source": "Notice 2027-2, section 4 (see also Rev. Proc. 2019-46, section 4.04)",
+    "source_url": "https://www.irs.gov/pub/irs-drop/n-27-02.pdf",
+    "cents_per_mile": {
+      "2023": 28,
+      "2024": 30,
+      "2025": 33,
+      "2026": 35,
+      "2027": 36
+    }
+  },
   "rates": [
+    {
+      "year": 2027,
+      "period": "2027-01-01/2027-12-31",
+      "business": 76.5,
+      "charity": 14,
+      "medical_or_military_moving": 22.5,
+      "source": "IR-2026-155",
+      "source_url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027",
+      "notice": "Notice 2027-2",
+      "notice_url": "https://www.irs.gov/pub/irs-drop/n-27-02.pdf",
+      "favr_max_standard_automobile_cost_usd": 62200,
+      "note": "Announced 2026-12-28, one rate for the whole year. Medical and military-moving fell one cent from the 23.5 cents that applied from July 2026. The charity rate is fixed by statute (section 170(i)), not by the annual cost study, which is why it has been 14 cents since 2011."
+    },
     {
       "year": 2026,
       "period": "2026-07-01/2026-12-31",

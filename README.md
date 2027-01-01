@@ -56,7 +56,7 @@ income figure to make it match your bank deposits.
 
 | File | What it holds |
 | --- | --- |
-| [`data/mileage-rates.json`](data/mileage-rates.json) | IRS standard mileage rates, 2011–2026, split by period. Business, charity and medical/military-moving rates, each with its IRS release number and URL. |
+| [`data/mileage-rates.json`](data/mileage-rates.json) | IRS standard mileage rates, 2011–2027, split by period. Business, charity and medical/military-moving rates, each with its IRS release number and URL, plus the depreciation component of the business rate. |
 | [`data/deduction-categories.json`](data/deduction-categories.json) | 18 expense categories with the Schedule C line they belong on, the condition that decides whether they qualify, and the ones that are **not** deductible. |
 | [`data/platforms.json`](data/platforms.json) | 8 platforms: worker classification, which forms they issue, whether their mileage figure can be trusted, and what it leaves out. |
 | [`data/reporting-thresholds.json`](data/reporting-thresholds.json) | 1099-K, 1099-NEC and W-2 thresholds, what each form reports, and the gotcha attached to each. |
@@ -521,6 +521,41 @@ Rates are in **cents per mile**. Periods are `YYYY-MM-DD/YYYY-MM-DD`, newest fir
 every calendar year is covered end to end with no gaps or overlaps — the validator
 enforces that, which is how the split years stay trustworthy.
 
+### 2027 is 76.5 cents, and it is one rate for the whole year
+
+The IRS announced it on **28 December 2026** (IR-2026-155, Notice 2027-2): **76.5 cents**
+per business mile for all of 2027, up half a cent from the 76 cents that applied from July
+2026. Medical and military-moving went the other way, **down one cent to 22.5**; charity
+stayed at 14, because that one is fixed by statute (section 170(i)) rather than by the
+annual cost study, which is why it has not moved since 2011.
+
+Two traps worth knowing if you are consuming this file during filing season:
+
+1. **76.5 does not belong on a 2026 return.** The return due 15 April 2027 is tax year
+   2026, and 2026 needs both of its periods: 72.5 through June, 76 from July.
+2. **The IRS rate table lagged its own notice.** On 1 January 2027 the table at
+   `irs.gov/tax-professionals/standard-mileage-rates` still ended with the
+   2026-07-01/2026-12-31 period — four days after the notice was published, and with the
+   page stamped "Page Last Reviewed or Updated: 28-Jul-2026". `scripts/check_irs.py`
+   scrapes that table, so it cannot be the only source you watch. The notice wins.
+
+### The depreciation inside the rate (`basis_reduction`)
+
+Section 4 of Notice 2027-2 sets the part of the business rate treated as depreciation:
+**36 cents per mile for 2027** (35 for 2026, 33 for 2025, 30 for 2024, 28 for 2023). It is
+now a top-level `basis_reduction` object in the file.
+
+This is the number that almost never appears in mileage articles, and it is the one that
+bites later: every business mile deducted at the standard rate cuts the vehicle's tax
+basis by that amount. Thirty thousand business miles in 2027 is a **$10,800** cut to basis,
+so a car sold or traded above its reduced basis produces taxable gain. A tool that shows a
+mileage deduction without ever mentioning basis is telling half the story.
+
+The validator refuses a depreciation figure larger than the business rate for the same
+year — the component cannot exceed the whole — and refuses a year that has no rate on file.
+The 2027 entry also carries `favr_max_standard_automobile_cost_usd` (**$62,200**), the
+FAVR cap from section 5 of the same notice, for anyone reimbursing rather than deducting.
+
 ### Categories that are deliberately marked *not* deductible
 
 Four entries exist to stop people claiming them: commuting miles, everyday clothing,
@@ -592,8 +627,9 @@ terms of use: [gigwriteoffs.com/widget/](https://gigwriteoffs.com/widget/).
   one was read from the primary source rather than copied from a summary.
 - **`last_verified` is a real date**, not a build timestamp.
 - **A missing number is recorded as missing.** `mileage-rates.json` carries a `next_year`
-  block saying, with the date we checked, that the IRS has not published a 2027 rate yet.
-  Guessing it from the trend would be wrong in both directions: 2026 alone had two rates.
+  block saying, with the date we checked, what is not published yet. On 2027-01-01 that
+  became 2028: the 2027 rate landed on 2026-12-28 and is now in `rates`. Guessing a rate
+  from the trend would be wrong in both directions: 2026 alone had two rates.
 - **The validator checks structure *and* logic** — period continuity, plausible rate
   ranges, source URLs that actually point at irs.gov, cross-references between categories.
 - **Corrections are welcome.** Open an issue with the IRS citation and it gets fixed.
